@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86" role="img"><title>Plaeroi</title>
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#416282" opacity=".23" fill="none"/></pattern>
+<radialGradient id="bg" cx="77%" cy="45%" r="68%"><stop stop-color="#183951"/><stop offset=".65" stop-color="#0b1828"/><stop offset="1" stop-color="#080d16"/></radialGradient>
+<linearGradient id="wing" x2=".4" y2=".9"><stop stop-color="#7ad2f6"/><stop offset=".45" stop-color="#245078"/><stop offset="1" stop-color="#0d1b30"/></linearGradient></defs>
+<rect width="1200" height="86" fill="url(#bg)"/><rect width="1200" height="86" fill="url(#g)"/><text x="600" y="55" fill="#f2b35b" font-family="Consolas,monospace" font-weight="500" font-size="29" letter-spacing="2" text-anchor="middle">PLAEROI   //   BUILD · SIMULATE · VERIFY · IMPROVE</text></svg>
