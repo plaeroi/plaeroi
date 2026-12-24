@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title desc">
+<title id="title">Engineering disciplines</title><desc id="desc">Aerospace engineering, mathematics, physics, software engineering and intelligent engineering.</desc>
+<style>
+
+@keyframes silver-trace { 0%,13% { stroke-dashoffset: 84; opacity: 0; } 26% { opacity: .72; } 60%,100% { stroke-dashoffset: -120; opacity: 0; } }
+.silver-trace { animation: silver-trace 17s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .motion { animation: none; display: none; } }
+</style>
+<style>
+@keyframes fog-forward { 0%,100%{transform:translate(-24px,8px) scale(.96);opacity:.32} 50%{transform:translate(34px,-9px) scale(1.05);opacity:.49} }
+@keyframes fog-backward { 0%,100%{transform:translate(31px,-7px);opacity:.26} 50%{transform:translate(-40px,10px);opacity:.46} }
+@keyframes dust-rise { 0%,100%{transform:translate(-8px,12px);opacity:.09} 50%{transform:translate(12px,-15px);opacity:.45} }
+.fog-forward{animation:fog-forward 29s ease-in-out infinite}.fog-backward{animation:fog-backward 43s ease-in-out infinite}
+.fog-forward,.fog-backward{transform-box:fill-box;transform-origin:center}
+.dust-rise{animation:dust-rise 25s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.motion{animation:none;display:none}}</style>
+<defs>
+<linearGradient id="metal" x2="100%" y2="100%"><stop stop-color="#080809"/><stop offset=".49" stop-color="#212223"/><stop offset="1" stop-color="#080809"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#811F34" stop-opacity="0"/><stop offset=".30" stop-color="#811F34"/><stop offset=".55" stop-color="#B9945D"/><stop offset="1" stop-color="#B9945D" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#B6B7B4" stroke-opacity=".11" fill="none"/></pattern>
+
+<radialGradient id="vapour-0" cx="53%" cy="49%" r="51%"><stop stop-color="#B6B7B4" stop-opacity="0.4"/><stop offset=".36" stop-color="#B6B7B4" stop-opacity="0.252"/><stop offset=".74" stop-color="#B6B7B4" stop-opacity="0.088"/><stop offset="1" stop-color="#B6B7B4" stop-opacity="0"/></radialGradient>
+<radialGradient id="vapour-1" cx="53%" cy="49%" r="51%"><stop stop-color="#B6B7B4" stop-opacity="0.34"/><stop offset=".36" stop-color="#B6B7B4" stop-opacity="0.214"/><stop offset=".74" stop-color="#B6B7B4" stop-opacity="0.075"/><stop offset="1" stop-color="#B6B7B4" stop-opacity="0"/></radialGradient>
+<radialGradient id="vapour-2" cx="53%" cy="49%" r="51%"><stop stop-color="#63A6C0" stop-opacity="0.2"/><stop offset=".36" stop-color="#63A6C0" stop-opacity="0.126"/><stop offset=".74" stop-color="#63A6C0" stop-opacity="0.044"/><stop offset="1" stop-color="#63A6C0" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="lacquer" x2="100%" y2="100%">
+ <stop stop-color="#200C11"/><stop offset=".34" stop-color="#552031"/><stop offset=".6" stop-color="#811F34"/><stop offset=".82" stop-color="#4A1522"/><stop offset="1" stop-color="#210D12"/>
+</linearGradient>
+<linearGradient id="brass" x2="27%" y2="100%">
+ <stop stop-color="#5D452D"/><stop offset=".22" stop-color="#A07C50"/><stop offset=".38" stop-color="#D0AE76"/><stop offset=".52" stop-color="#785C3C"/><stop offset=".75" stop-color="#B9945D"/><stop offset="1" stop-color="#5A4530"/>
+</linearGradient>
+<pattern id="brush" width="9" height="4" patternUnits="userSpaceOnUse">
+ <path d="M0 1H9M4 3H9" stroke="#E3E1D9" stroke-opacity=".10" stroke-width=".35"/>
+</pattern>
+
+</defs>
+<rect width="1200" height="270" fill="url(#metal)"/>
+<rect width="1200" height="270" fill="url(#grid)"/>
+<g transform="translate(289 119) scale(327 111)"><ellipse rx="1" ry="1" fill="url(#vapour-0)" opacity=".63"/></g>
+<g class="motion fog-forward" style="animation-delay:-2s"><g transform="translate(289 119) scale(327 111)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-0)"/></g></g>
+<g transform="translate(830 174) scale(425 91)"><ellipse rx="1" ry="1" fill="url(#vapour-1)" opacity=".63"/></g>
+<g class="motion fog-backward" style="animation-delay:-8s"><g transform="translate(830 174) scale(425 91)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-1)"/></g></g>
+<g transform="translate(1052 211) scale(210 65)"><ellipse rx="1" ry="1" fill="url(#vapour-2)" opacity=".63"/></g>
+<g class="motion fog-forward" style="animation-delay:-14s"><g transform="translate(1052 211) scale(210 65)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-2)"/></g></g>
+<circle cx="71" cy="83" r="1.7" fill="#B6B7B4" opacity=".25" class="motion dust-rise" style="animation-delay:-0.0s"/>
+<circle cx="323" cy="42" r="1.7" fill="#B6B7B4" opacity=".25" class="motion dust-rise" style="animation-delay:-2.8s"/>
+<circle cx="865" cy="236" r="2" fill="#63A6C0" opacity=".25" class="motion dust-rise" style="animation-delay:-5.6s"/>
+<circle cx="1097" cy="59" r="1.7" fill="#B6B7B4" opacity=".25" class="motion dust-rise" style="animation-delay:-8.4s"/>
+<path d="M24 46V22H52M1148 22H1176V46M24 224V248H52M1148 248H1176V224" fill="none" stroke="#B9945D" stroke-width="2"/>
+<path d="M67 22H1133" stroke="#811F34" stroke-opacity=".72" stroke-width="2"/>
+
+<path d="M45 214V61L68 37H1132L1155 61V214L1132 234H68Z" fill="url(#lacquer)" stroke="url(#brass)" stroke-width="3"/>
+<path d="M50 213V63L70 42H1130L1150 63V213L1130 230H70Z" fill="url(#brush)"/>
+
+<rect x="43" y="46" width="214" height="181" rx="6" fill="#171819" stroke="#78664D"/><path d="M61 151H239" stroke="url(#brass)" stroke-width="1.8"/><g transform="translate(148 105) scale(.75)" stroke="#B6B7B4" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-73-18C-39-18-41-54 6-47S44-33 73-35M-73 22C-33 22-34 43 6 37S47 24 73 25M-73-35C-44-35-34-65 6-60S42-48 73-49"/><path d="M-61 1Q-31-36 66-2Q-24 24-61 1Z" fill="#292B2A" stroke="#E3E1D9"/></g><text x="148" y="184" fill="#E3E1D9" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="middle">Aerospace</text><text x="148" y="211" fill="#B6B7B4" font-family="Arial,sans-serif" font-weight="600" font-size="25" text-anchor="middle">Engineering</text><rect x="268" y="46" width="214" height="181" rx="6" fill="#171819" stroke="#78664D"/><path d="M286 151H464" stroke="url(#brass)" stroke-width="1.8"/><g transform="translate(373 105) scale(.75)" stroke="#B6B7B4" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-57-48 57-48 57 48-57 48ZM-19-48V48M19-48V48M-57-16H57M-57 16H57M-57-48-19-16 19 16 57 48M-57 16-19-16 19-48M-19 48 19 16 57-16"/><path d="M-57 48-19 16 19 16 57-48" stroke="#E3E1D9" stroke-width="3"/></g><text x="373" y="184" fill="#E3E1D9" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="middle">Mathematics</text><text x="373" y="211" fill="#B6B7B4" font-family="Arial,sans-serif" font-weight="600" font-size="21" text-anchor="middle">Numerical analysis</text><rect x="493" y="46" width="214" height="181" rx="6" fill="#171819" stroke="#78664D"/><path d="M511 151H689" stroke="url(#brass)" stroke-width="1.8"/><g transform="translate(598 105) scale(.75)" stroke="#B6B7B4" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-65 46H65M-59 48V-50" opacity=".56"/><path d="M-59 31Q-27-65 1-7T63-34"/><path d="M-35-12V46M2-6V46M38 5V46" stroke-dasharray="4 4"/><circle cx="-35" cy="-12" r="4" fill="#E3E1D9"/><circle cx="2" cy="-6" r="4" fill="#E3E1D9"/><circle cx="38" cy="5" r="4" fill="#E3E1D9"/></g><text x="598" y="184" fill="#E3E1D9" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="middle">Physics</text><text x="598" y="211" fill="#B6B7B4" font-family="Arial,sans-serif" font-weight="600" font-size="21" text-anchor="middle">Physical models</text><rect x="718" y="46" width="214" height="181" rx="6" fill="#171819" stroke="#78664D"/><path d="M736 151H914" stroke="url(#brass)" stroke-width="1.8"/><g transform="translate(823 105) scale(.75)" stroke="#B6B7B4" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M0-29V-4M-46 22V-4H46V22M0-4V22"/><rect x="-23" y="-56" width="46" height="27" rx="3"/><rect x="-64" y="22" width="36" height="26" rx="3"/><rect x="-18" y="22" width="36" height="26" rx="3"/><rect x="28" y="22" width="36" height="26" rx="3"/></g><text x="823" y="184" fill="#E3E1D9" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="middle">Software</text><text x="823" y="211" fill="#B6B7B4" font-family="Arial,sans-serif" font-weight="600" font-size="25" text-anchor="middle">Engineering</text><rect x="943" y="46" width="214" height="181" rx="6" fill="#171819" stroke="#78664D"/><path d="M961 151H1139" stroke="url(#brass)" stroke-width="1.8"/><g transform="translate(1048 105) scale(.75)" stroke="#B6B7B4" stroke-width="2" fill="none" stroke-linejoin="round"><circle r="16"/><path d="M0-16V-48M16 0H52M0 16V48M-16 0H-52M-11-11-34-34M11 11 34 34M11-11 34-34M-11 11-34 34"/><g fill="#B6B7B4"><circle cy="-48" r="4"/><circle cx="52" r="4"/><circle cy="48" r="4"/><circle cx="-52" r="4"/></g><circle r="39" stroke-dasharray="1 8"/></g><text x="1048" y="184" fill="#E3E1D9" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="middle">Intelligent</text><text x="1048" y="211" fill="#B6B7B4" font-family="Arial,sans-serif" font-weight="600" font-size="25" text-anchor="middle">Engineering</text><path class="motion silver-trace" style="animation-delay:-0.00s" pathLength="100" d="M53 142V67L65 55H235L247 67V142" stroke="#D2D3CC" fill="none" stroke-width="2" stroke-dasharray="18 82" opacity="0"/><path class="motion silver-trace" style="animation-delay:-1.37s" pathLength="100" d="M278 142V67L290 55H460L472 67V142" stroke="#D2D3CC" fill="none" stroke-width="2" stroke-dasharray="18 82" opacity="0"/><path class="motion silver-trace" style="animation-delay:-2.74s" pathLength="100" d="M503 142V67L515 55H685L697 67V142" stroke="#D2D3CC" fill="none" stroke-width="2" stroke-dasharray="18 82" opacity="0"/><path class="motion silver-trace" style="animation-delay:-4.11s" pathLength="100" d="M728 142V67L740 55H910L922 67V142" stroke="#D2D3CC" fill="none" stroke-width="2" stroke-dasharray="18 82" opacity="0"/><path class="motion silver-trace" style="animation-delay:-5.48s" pathLength="100" d="M953 142V67L965 55H1135L1147 67V142" stroke="#D2D3CC" fill="none" stroke-width="2" stroke-dasharray="18 82" opacity="0"/>
+</svg>

@@ -1,56 +1,63 @@
-![Aakash — Aerospace engineering, scientific computing and open engineering systems](assets/mission-control-banner.svg)
+![AAKASH · PLAEROI. Aerospace engineering × computational science.](assets/profile-banner.svg)
 
-I'm **Aakash**, an aerospace engineering student and open-source software developer. I like turning equations into simulations and asking what would convince me the result is right.
+# About me
 
-I’m particularly interested in how a change in mesh resolution, units or boundary conditions can change an engineering decision.
+I’m an **aerospace engineering undergraduate** interested in how aircraft and other physical systems behave. I use mathematics, simulation and visualization to connect physical principles with models I can examine and test.
 
-## ![Current mission](assets/section-1.svg)
+## Academic foundations
 
-I’m building a set of tools that connect computation, automation and verification. My goals are to make a first simulation easier to run, keep its assumptions visible and let people replace one tool without rebuilding the whole workflow.
+<img src="assets/discipline-panels.svg" alt="" />
 
-![Ten public engineering projects, five Apache 2.0 and five MIT](assets/inventory.svg)
+- **Aerospace engineering** · Aerodynamics, flight mechanics, aircraft performance, propulsion, thermal sciences and engineering design.
+- **Mathematics** · Differential equations, linear algebra, numerical analysis, optimization and computational modelling.
+- **Physics** · Fluid mechanics, thermodynamics, heat transfer, electromagnetic phenomena and interactions between physical processes.
 
-## ![Engineering systems](assets/section-2.svg)
+## Computational engineering
 
-These projects are experimental. The solid path shows tested connections, including an optional unit check. Dashed lines show ideas for how the tools could work together.
+![Emerald armillary suspended in interlocking titanium rings](assets/sovereign-core.svg)
 
-![ESL to EWE to ICD to UESO to UEAB to EVVE. Dashed links are conceptual.](assets/ecosystem-architecture.svg)
+A change in grid spacing, time step or boundary condition can change what a solver reveals about a physical system. I’m interested in how numerical experiments and visualization can help me tell which features follow from the model and which depend on the numerical method.
 
-| Project | What it does |
-| --- | --- |
-| [MCP](https://github.com/plaeroi/open-engineering-mcp) | Connects AI clients to approved local engineering operations. |
-| [ESL](https://github.com/plaeroi/engineering-semantic-layer) | Checks units, dimensions and coordinate transformations. |
-| [EWE](https://github.com/plaeroi/engineering-workflow-engine) | Runs workflows in dependency order and reports failures. |
-| [ICD](https://github.com/plaeroi/intelligent-compute-dispatcher) | Schedules trusted jobs within local resource budgets. |
-| [UESO](https://github.com/plaeroi/universal-engineering-simulation-orchestrator) | Manages solver runs, recovery and evidence collection. |
-| [UEAB](https://github.com/plaeroi/universal-engineering-artifact-bridge) | Exchanges meshes and checks file integrity. |
-| [EVVE](https://github.com/plaeroi/engineering-verification-validation-engine) | Tests numerical results against references and tolerances. |
-| [UEOS](https://github.com/plaeroi/universal-engineering-optimization-studio) | Compares constrained and multi-objective designs. |
-| [UEDTP](https://github.com/plaeroi/universal-engineering-digital-twin-platform) | Replays synthetic observations and estimates system states. |
-| [UEMW](https://github.com/plaeroi/universal-engineering-multiphysics-workbench) | Models diffusion, laminar flow and structural mechanics in selected cases. |
+## Scientific software and toolkit
 
-[Explore the tested workflow and standalone demonstrations →](https://github.com/plaeroi/open-engineering-mcp/blob/master/ECOSYSTEM.md)
+<img src="assets/toolkit.svg" alt="" />
 
-## ![Research interests](assets/section-3.svg)
+I’m learning how to turn numerical methods into tools that other people can inspect and use. I’m interested in modular solvers, engineering interfaces and workflows that make it easy to process data, compare runs and reproduce an analysis.
 
-![Conceptual airflow around an airfoil, drawn without CFD data](assets/engineering-flow.svg)
+- **Design and simulation** · SOLIDWORKS for CAD and geometry. I’m exploring CFD, numerical simulation and physics-based modelling.
+- **Programming** · Python for numerical experiments and data analysis. TypeScript, JavaScript, React and Node.js for web interfaces and tooling.
+- **Technical workflows** · Git and GitHub for version control, along with scientific visualization, documentation, reproducible examples and verification checks.
 
-I’m studying aerodynamics, CFD and computational physics. I want to understand how numerical methods affect the flow features we see, and how visualization can reveal where a model breaks down.
+## How my interests connect
 
-I’m also exploring optimization algorithms, digital twins and ways to automate simulation checks.
+![Links between aerospace engineering, mathematics, physics, computer science, scientific computing and intelligent systems](assets/interdisciplinary-network.svg)
 
-## ![Tools and principles](assets/section-4.svg)
+I’m curious about problems that span disciplines, such as how heating changes a flow field and how that flow changes heat transfer. I’m also interested in using observations to update a digital twin and exploring how intelligent methods can help search large design spaces.
 
-![Python, TypeScript, JavaScript, React, Node.js, Git and GitHub](assets/toolkit.svg)
+## How I approach problems
 
-I use **Python** for numerical work and **TypeScript, JavaScript, React and Node.js** for interfaces and tooling. I track changes with **Git and GitHub**. My CAD interests include SOLIDWORKS and read-only inspection through MCP.
+<img src="assets/engineering-method.svg" alt="" />
 
-> A useful simulation should tell you what went in, how to reproduce it and where to stop trusting it.
+**Question → Understand → Formulate → Model → Compute → Analyze → Verify → Refine**
 
-I document assumptions, compare simplified cases with analytical solutions and keep failed checks visible. Agreement with a numerical benchmark alone doesn’t establish physical accuracy.
+I start by writing down the question, the relevant physics and the assumptions. Then I use a simple case to check units, mathematical consistency and solver behaviour. When a result surprises me, I revisit the formulation and test how sensitive the result is to inputs or numerical settings. I want the checks and limitations to be as easy to find as the result.
 
-## ![Collaboration](assets/section-5.svg)
+<img src="assets/technical-divider.svg" alt="" />
 
-I’d love to work with fellow aerospace students, researchers and scientific software developers. Have a small benchmark, a tricky unit conversion or a solver failure you can reproduce? [Find the relevant project](https://github.com/plaeroi?tab=repositories) and open an issue with the inputs and expected behavior.
+## How I learn
 
-![Plaeroi — Build, simulate, verify, improve](assets/footer.svg)
+When I meet an unfamiliar idea, I like to work through a small example, implement it and return to the theory when the behaviour surprises me. That loop helps me find gaps in my understanding and ask better questions about how a system behaves.
+
+## Engineering values
+
+I want the tools I build to make their assumptions visible and their results reproducible. A worked example and clear documentation can help someone else check the mathematics, repeat the experiment or improve the implementation. I value open collaboration because it makes those checks easier to share.
+
+## Long-term direction
+
+I want to deepen my understanding of aerospace systems and contribute to scientific software that makes complex physical systems easier to investigate and design. I’m particularly interested in where computation, optimization and intelligent methods can make advanced engineering analysis more accessible.
+
+## Activity and connections
+
+[Contribution calendar](https://github.com/plaeroi#contribution-graph) · [GitHub profile](https://github.com/plaeroi)
+
+![Driven by curiosity. Grounded in physics. Built through computation.](assets/footer.svg)

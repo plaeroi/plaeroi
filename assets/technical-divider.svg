@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="60" viewBox="0 0 1200 60" role="img" aria-labelledby="title desc">
+<title id="title">Section divider</title><desc id="desc">A titanium rule with light streams converging at an emerald inset.</desc>
+
+<style>
+@keyframes pulse { to { stroke-dashoffset: -596; } }
+.divider-pulse { animation: pulse 19s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .motion { animation: none; display: none; } }
+</style>
+<style>
+@keyframes fog-forward { 0%,100%{transform:translate(-24px,8px) scale(.96);opacity:.32} 50%{transform:translate(34px,-9px) scale(1.05);opacity:.49} }
+@keyframes fog-backward { 0%,100%{transform:translate(31px,-7px);opacity:.26} 50%{transform:translate(-40px,10px);opacity:.46} }
+@keyframes dust-rise { 0%,100%{transform:translate(-8px,12px);opacity:.09} 50%{transform:translate(12px,-15px);opacity:.45} }
+.fog-forward{animation:fog-forward 29s ease-in-out infinite}.fog-backward{animation:fog-backward 43s ease-in-out infinite}
+.fog-forward,.fog-backward{transform-box:fill-box;transform-origin:center}
+.dust-rise{animation:dust-rise 25s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.motion{animation:none;display:none}}</style>
+<defs>
+<linearGradient id="metal" x2="100%" y2="100%"><stop stop-color="#080809"/><stop offset=".49" stop-color="#212223"/><stop offset="1" stop-color="#080809"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#811F34" stop-opacity="0"/><stop offset=".30" stop-color="#811F34"/><stop offset=".55" stop-color="#B9945D"/><stop offset="1" stop-color="#B9945D" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#B6B7B4" stroke-opacity=".11" fill="none"/></pattern>
+<linearGradient id="dissolve" x2="0%" y2="100%"><stop stop-color="#080B0B" stop-opacity="0"/><stop offset=".36" stop-color="#202220"/><stop offset=".65" stop-color="#202220"/><stop offset="1" stop-color="#080B0B" stop-opacity="0"/></linearGradient>
+
+<radialGradient id="vapour-0" cx="53%" cy="49%" r="51%"><stop stop-color="#B6B7B4" stop-opacity="0.36"/><stop offset=".36" stop-color="#B6B7B4" stop-opacity="0.227"/><stop offset=".74" stop-color="#B6B7B4" stop-opacity="0.079"/><stop offset="1" stop-color="#B6B7B4" stop-opacity="0"/></radialGradient>
+<radialGradient id="vapour-1" cx="53%" cy="49%" r="51%"><stop stop-color="#205A43" stop-opacity="0.4"/><stop offset=".36" stop-color="#205A43" stop-opacity="0.252"/><stop offset=".74" stop-color="#205A43" stop-opacity="0.088"/><stop offset="1" stop-color="#205A43" stop-opacity="0"/></radialGradient>
+<radialGradient id="vapour-2" cx="53%" cy="49%" r="51%"><stop stop-color="#63A6C0" stop-opacity="0.24"/><stop offset=".36" stop-color="#63A6C0" stop-opacity="0.151"/><stop offset=".74" stop-color="#63A6C0" stop-opacity="0.053"/><stop offset="1" stop-color="#63A6C0" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="lacquer" x2="100%" y2="100%">
+ <stop stop-color="#200C11"/><stop offset=".34" stop-color="#552031"/><stop offset=".6" stop-color="#811F34"/><stop offset=".82" stop-color="#4A1522"/><stop offset="1" stop-color="#210D12"/>
+</linearGradient>
+<linearGradient id="brass" x2="27%" y2="100%">
+ <stop stop-color="#5D452D"/><stop offset=".22" stop-color="#A07C50"/><stop offset=".38" stop-color="#D0AE76"/><stop offset=".52" stop-color="#785C3C"/><stop offset=".75" stop-color="#B9945D"/><stop offset="1" stop-color="#5A4530"/>
+</linearGradient>
+<pattern id="brush" width="9" height="4" patternUnits="userSpaceOnUse">
+ <path d="M0 1H9M4 3H9" stroke="#E3E1D9" stroke-opacity=".10" stroke-width=".35"/>
+</pattern>
+
+</defs>
+<rect width="1200" height="60" fill="url(#dissolve)"/>
+<g transform="translate(374 24) scale(501 25)"><ellipse rx="1" ry="1" fill="url(#vapour-0)" opacity=".63"/></g>
+<g class="motion fog-forward" style="animation-delay:-2s"><g transform="translate(374 24) scale(501 25)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-0)"/></g></g>
+<g transform="translate(721 34) scale(594 28)"><ellipse rx="1" ry="1" fill="url(#vapour-1)" opacity=".63"/></g>
+<g class="motion fog-backward" style="animation-delay:-8s"><g transform="translate(721 34) scale(594 28)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-1)"/></g></g>
+<g transform="translate(1104 29) scale(291 24)"><ellipse rx="1" ry="1" fill="url(#vapour-2)" opacity=".63"/></g>
+<g class="motion fog-forward" style="animation-delay:-14s"><g transform="translate(1104 29) scale(291 24)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#vapour-2)"/></g></g>
+<circle cx="258" cy="12" r="1.6" fill="#B6B7B4" opacity=".25" class="motion dust-rise" style="animation-delay:-0.0s"/>
+<circle cx="523" cy="39" r="1.6" fill="#79BD9A" opacity=".25" class="motion dust-rise" style="animation-delay:-2.8s"/>
+<circle cx="932" cy="14" r="1.7" fill="#63A6C0" opacity=".25" class="motion dust-rise" style="animation-delay:-5.6s"/>
+<path d="M0 21H486L501 8H699L714 21H1200V30H704L690 41H510L496 30H0Z" fill="url(#lacquer)" stroke="url(#brass)" stroke-width="1.5"/>
+<path d="M0 21H486L501 8H699L714 21H1200" fill="none" stroke="#811F34" stroke-width="2"/>
+<path d="M548 18H652" stroke="#B9945D" stroke-width="2"/>
+<path class="motion divider-pulse" d="M0 21H486L501 8H592" stroke="#D0AE76" stroke-width="2" stroke-dasharray="15 581" fill="none" opacity=".85"/>
+
+<path d="M586 15H614L622 24 614 33H586L578 24Z" fill="#18392F" stroke="#6C9A81"/>
+<path class="motion divider-pulse" d="M1200 21H714L699 8H608" stroke="#79BD9A" stroke-width="2" stroke-dasharray="15 581" fill="none" opacity=".85"/>
+
+</svg>
