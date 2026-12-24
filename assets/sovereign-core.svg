@@ -144,6 +144,18 @@ M333 270V347Q395 404 481 451L600 526 719 451Q805 404 867 347V270" fill="none" st
 <circle cx="461" cy="385" r="2.5" fill="#00E676" opacity=".25" class="motion dust-rise" style="animation-delay:-2.8s"/>
 <circle cx="817" cy="420" r="2.4" fill="#00E676" opacity=".25" class="motion dust-rise" style="animation-delay:-5.6s"/>
 <circle cx="894" cy="367" r="2" fill="#00E676" opacity=".25" class="motion dust-rise" style="animation-delay:-8.4s"/>
+<g aria-hidden="true">
+  <path d="M389 460H811L911 540H289Z" fill="#101713"/>
+  <path d="M389 460H811L911 540H289Z" fill="url(#lancet-mist)" opacity=".72"/>
+  <g fill="none" stroke="#78867D" stroke-opacity=".42">
+    <path d="M354 488H846M326 510H874M301 530H899"/>
+    <path d="M446 460L372 540M498 460L448 540M550 460L524 540M650 460L676 540M702 460L752 540M754 460L828 540"/>
+  </g>
+  <path d="M389 460H811L911 540M389 460L289 540" fill="none" stroke="#B9945D" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M446 503Q600 458 754 503Q600 548 446 503Z" fill="#16271E" stroke="#B9945D" stroke-opacity=".78" stroke-width="1.5"/>
+  <ellipse cx="600" cy="503" rx="88" ry="17" fill="none" stroke="#72AA89" stroke-opacity=".65"/>
+  <path d="M600 489l26 14-26 14-26-14Z M600 496l12 7-12 7-12-7Z" fill="none" stroke="#C2A074" stroke-width="1.4"/>
+</g>
 <g transform="translate(600 270)">
   <circle r="253" fill="url(#aura)" opacity=".46"/>
   <path d="M0-251 251 0 0 251-251 0Z" stroke="#79CCA7" stroke-opacity=".34" fill="none"/>
