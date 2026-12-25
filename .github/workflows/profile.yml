@@ -1,0 +1,27 @@
+name: profile
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile.config.json"
+      - "scripts/build_profile.py"
+      - "scripts/animate_hero.py"
+      - "assets/hero-color-source.png"
+      - "assets/hero.png"
+      - "assets/hero.gif"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/build_profile.py
+      - run: git diff --exit-code -- README.md assets/hero.png assets/hero.gif
