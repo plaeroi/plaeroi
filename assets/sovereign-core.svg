@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
 <title id="title">Emerald armillary</title>
-<desc id="desc">A luminous emerald center is suspended within interlocking mechanical rings, a mirrored Gothic sanctuary of engraved silver pillars, pointed arches and emerald mist.</desc>
+<desc id="desc">A luminous emerald center is suspended within interlocking mechanical rings, an aerospace test rig with machined steel panels and emerald indicator lights.</desc>
 <style>
 @keyframes turn { to { transform: rotate(360deg); } }
 @keyframes counterturn { to { transform: rotate(-360deg); } }
@@ -46,31 +46,6 @@
   <radialGradient id="lancet-mist">
     <stop stop-color="#288260" stop-opacity=".44"/><stop offset=".55" stop-color="#174E36" stop-opacity=".26"/><stop offset="1" stop-color="#08241A" stop-opacity="0"/>
   </radialGradient>
-  <path id="lancet-conduit" d="M105 435V215Q105 144 199 65Q293 144 293 215V435" pathLength="100"/>
-  <linearGradient id="sanctuary-glass" x2="0%" y2="100%">
-    <stop stop-color="#071510"/><stop offset=".54" stop-color="#111D19"/><stop offset=".84" stop-color="#183F2D"/><stop offset="1" stop-color="#0B6B42"/>
-  </linearGradient>
-  <g id="sanctuary-pillar">
-    <path d="M-17 466H17V453H12V182L18 174V161H-18V174L-12 182V453H-17Z" fill="url(#lancet-steel)" stroke="#151A17" stroke-width="2"/>
-    <path d="M-7 189V448M0 183V448M7 189V448" fill="none" stroke="#CDD2C8" stroke-opacity=".46"/>
-    <path d="M-19 161L0 127 19 161M-17 174H17M-18 453H18" fill="none" stroke="#B9945D" stroke-opacity=".68" stroke-width="1.6"/>
-    <path d="M0 263l5 11-5 11-5-11ZM0 351l5 11-5 11-5-11Z" fill="#17251E" stroke="#848D84"/>
-  </g>
-  <g id="sanctuary-bay">
-    <path d="M29 478V197Q29 118 199 26Q369 118 369 197V478Z" fill="#080D0B" stroke="url(#lancet-steel)" stroke-width="4"/>
-    <path d="M48 457V206Q48 133 199 42Q350 133 350 206V457Z" fill="url(#dark-steel)" stroke="#707B72" stroke-opacity=".63" stroke-width="2"/>
-    <path d="M94 437V215Q94 142 199 55Q304 142 304 215V437Z" fill="url(#sanctuary-glass)" stroke="url(#arch-metal)" stroke-width="5"/>
-    <ellipse cx="199" cy="373" rx="101" ry="101" fill="url(#lancet-mist)"/>
-    <use href="#lancet-conduit" fill="none" stroke="#709382" stroke-opacity=".61" stroke-width="2"/>
-    <use class="motion lancet-wave" href="#lancet-conduit" fill="none" stroke="#59C891" stroke-width="2.5" stroke-dasharray="12 88" opacity="0"/>
-    <path d="M108 426V271Q108 238 137 211Q166 238 166 271V426M172 426V254Q172 228 199 199Q226 228 226 254V426M232 426V271Q232 238 261 211Q290 238 290 271V426" fill="none" stroke="#8E9B91" stroke-opacity=".69" stroke-width="2"/>
-    <path d="M137 259V421M199 244V421M261 259V421M108 424H290M103 436H295" fill="none" stroke="#587063" stroke-width="1.3"/>
-    <circle cx="199" cy="155" r="33" fill="#111914" stroke="#A5AEA5" stroke-width="1.8"/>
-    <path d="M199 124Q224 134 199 155Q174 134 199 124ZM230 155Q220 180 199 155Q220 130 230 155ZM199 186Q174 176 199 155Q224 176 199 186ZM168 155Q178 130 199 155Q178 180 168 155Z" fill="#183B2A" stroke="#7C9986"/>
-    <path d="M199 147L207 155 199 163 191 155Z" fill="#6C9D82" stroke="#B9945D" stroke-width=".8"/>
-    <use href="#sanctuary-pillar" x="65"/><use href="#sanctuary-pillar" x="331"/>
-    <path d="M32 480H366M42 466H356" stroke="#B9945D" stroke-opacity=".51" stroke-width="2"/>
-  </g>
   <path id="piece" d="M-70-191-58-211H58L70-191 60-176H-60Z"/>
   <path id="corner-gem" d="M0-12 10 0 0 12-10 0Z"/>
 
@@ -122,23 +97,20 @@
 <circle cx="245" cy="216" r="2" fill="#63A6C0" opacity=".25" class="motion dust-rise" style="animation-delay:-16.8s"/>
 <circle cx="1049" cy="343" r="2" fill="#B9945D" opacity=".25" class="motion dust-rise" style="animation-delay:-19.6s"/>
 <path d="M0 11H322L389 83 449 92H751L811 83 878 11H1200M0 529H322L389 457 449 448H751L811 457 878 529H1200" fill="none" stroke="#6A7778" stroke-width="2"/>
-<path d="M333 270V193Q395 136 481 89L600 14 719 89Q805 136 867 193V270
-M333 270V347Q395 404 481 451L600 526 719 451Q805 404 867 347V270" fill="none" stroke="url(#steel)" stroke-width="2.5"/>
-<path d="M600 14V526M349 270H851M410 80L790 460M790 80L410 460" fill="none" stroke="#A2C4B4" stroke-opacity=".29"/>
-
-<path d="M345 267V205Q409 129 600 22 791 129 855 205V267M345 273V335Q409 411 600 518 791 411 855 335V273" fill="none" stroke="url(#arch-metal)" stroke-opacity=".77" stroke-width="5"/>
-
-<path d="M355 207Q419 135 600 30 781 135 845 207M355 333Q419 405 600 510 781 405 845 333" fill="none" stroke="#00E676" stroke-opacity=".42" stroke-width="1.3"/>
-<path d="M318 254V212Q403 113 600 28 797 113 882 212V254" fill="none" stroke="url(#lancet-steel)" stroke-opacity=".84" stroke-width="7"/>
-<path d="M346 202Q414 124 600 39 786 124 854 202M506 89Q553 63 600 42 647 63 694 89" fill="none" stroke="#6A9C80" stroke-opacity=".61" stroke-width="1.3"/>
-<path d="M577 62l23-26 23 26-23 25Z M588 62l12-14 12 14-12 13Z" fill="none" stroke="#A5B5AC" stroke-opacity=".66" stroke-width="1.2"/>
-<g aria-hidden="true" fill="none" stroke-linejoin="round">
-  <path d="M64 468V184Q64 98 180 42Q296 98 296 184V468 M904 468V184Q904 98 1020 42Q1136 98 1136 184V468" stroke="url(#lancet-steel)" stroke-width="4"/>
-  <path d="M81 445V187Q81 111 180 60Q279 111 279 187V445 M921 445V187Q921 111 1020 60Q1119 111 1119 187V445" stroke="#70ad8d" stroke-opacity=".42"/>
-  <path d="M137 136Q147 117 165 119Q163 99 180 91Q197 99 195 119Q213 117 223 136Q213 155 195 153Q197 173 180 181Q163 173 165 153Q147 155 137 136Z M977 136Q987 117 1005 119Q1003 99 1020 91Q1037 99 1035 119Q1053 117 1063 136Q1053 155 1035 153Q1037 173 1020 181Q1003 173 1005 153Q987 155 977 136Z" stroke="#a4b5aa" stroke-opacity=".65"/>
+<g fill="none" stroke-linejoin="round">
+  <path d="M306 187L393 82H807L894 187V353L807 458H393L306 353Z" stroke="url(#steel)" stroke-width="5"/>
+  <path d="M325 198L404 102H796L875 198V342L796 438H404L325 342Z" stroke="#5B9C80" stroke-opacity=".58" stroke-width="2"/>
+  <path d="M422 82H778M422 458H778" stroke="#B9945D" stroke-width="3"/>
 </g>
-<use href="#sanctuary-bay"/>
-<use href="#sanctuary-bay" transform="translate(1200 0) scale(-1 1)"/>
+<g id="instrument-rack">
+  <path d="M43 154L75 122H243L275 154V394L243 426H75L43 394Z" fill="#111719" stroke="url(#steel)" stroke-width="3"/>
+  <rect x="70" y="166" width="178" height="91" rx="4" fill="#080F0E" stroke="#496655"/>
+  <path d="M81 220H115L129 202L147 231L164 210H233" fill="none" stroke="#65C99B" stroke-width="2"/>
+  <path d="M80 295H238M80 311H238M80 327H238M80 343H238" fill="none" stroke="#485450" stroke-width="5"/>
+  <circle cx="89" cy="379" r="5" fill="#B9945D"/>
+  <circle cx="109" cy="379" r="5" fill="#6FD9AA"/>
+</g>
+<use href="#instrument-rack" transform="translate(1200 0) scale(-1 1)"/>
 <g transform="translate(320 403) scale(370 133)"><ellipse rx="1" ry="1" fill="url(#foreground-vapour-0)" opacity=".63"/></g>
 <g class="motion fog-forward" style="animation-delay:-2s"><g transform="translate(320 403) scale(370 133)"><path d="M-1.14 .13C-.86-.82-.43-.62-.07-.9S.47-.81 .82-.38 1.24 .58 .66 .76-.07 .47-.46 .77-1.34 .79-1.14 .13Z" fill="url(#foreground-vapour-0)"/></g></g>
 <g transform="translate(879 406) scale(370 140)"><ellipse rx="1" ry="1" fill="url(#foreground-vapour-1)" opacity=".63"/></g>

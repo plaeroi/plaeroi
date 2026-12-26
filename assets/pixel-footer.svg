@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" role="img">
+<title>Pixel engineer patrols a platform with a hovering robot</title>
+<style>.patrol{transform:translateX(284px);animation:patrol 27s ease-in-out infinite alternate}
+.leg-a{animation:gait .65s steps(2,end) infinite alternate}.leg-b{animation:gait .65s steps(2,end) infinite alternate-reverse}
+.companion{animation:hover 2.2s ease-in-out infinite alternate}.signal{animation:signal 6s steps(2,end) infinite}
+@keyframes patrol{from{transform:translateX(34px)}to{transform:translateX(530px)}} @keyframes gait{to{transform:translateY(-5px)}} @keyframes hover{to{transform:translateY(-6px)}} @keyframes signal{40%{fill:#ac3f51}80%{fill:#fac473}}
+.beam{animation:beam 7s ease-in-out infinite}
+@keyframes beam{0%,46%,80%,100%{opacity:0}57%,69%{opacity:.22}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="638" height="118" fill="#101411" stroke="#4d5b50" stroke-width="2"/>
+<rect x="2" y="2" width="636" height="24" fill="#202721"/>
+<path d="M2 27H638" stroke="#627463"/>
+<text x="14" y="19" font-size="13" fill="#dec087" font-family="monospace">hangar</text>
+<path d="M17 107H623" stroke="#50655a"/>
+<g class="patrol"><g transform="translate(0 50) scale(.72)"><g shape-rendering="crispEdges">
+<path d="M12 2H28V6H32V22H28V26H35V34H40V56H33V48H30V64H10V48H7V56H0V34H5V26H12V22H8V6H12Z" fill="#202522"/>
+<path d="M16 3H28V9H32V18H27V24H15V21H11V10H16Z" fill="#a7aea6"/>
+<path d="M12 11H31V15H12Z" fill="#26332d"/><path d="M20 12H29V14H20Z" fill="#9effcb"/>
+<path d="M5 28H13V38H5ZM27 28H35V38H27Z" fill="#792637"/>
+<path d="M7 28H13V31H7ZM27 28H33V31H27Z" fill="#d0a964"/>
+<path d="M14 27H26V32H24V50H16V32H14Z" fill="#485b50"/>
+<path d="M18 36H23V41H18Z" fill="#8be6b4"/>
+<path class="leg-a" d="M10 60H19V74H7V69H10Z" fill="#879087"/>
+<path class="leg-b" d="M22 60H31V69H34V74H22Z" fill="#596a60"/>
+</g></g>
+<g class="companion" shape-rendering="crispEdges"><path d="M43 62H48V56H62V62H68V72H62V76H48V72H43Z" fill="#626d64"/><path d="M50 64H61V68H50Z" fill="#9af4ba"/><path class="signal" d="M43 66H46V71H43ZM65 62H68V66H65Z" fill="#d49e55"/><path class="beam" d="M52 76H59L70 106H41Z" fill="#92f9b7" opacity="0"/><path d="M52 77H59V81H52Z" fill="#8db298"/></g></g>
+</svg>

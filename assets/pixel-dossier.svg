@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378" width="640" height="378" role="img">
+<title>Engineering dossier</title>
+<style>.avatar{animation:idle 5s steps(2,end) infinite alternate}@keyframes idle{to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="638" height="376" fill="#101411" stroke="#4d5b50" stroke-width="2"/>
+<rect x="2" y="2" width="636" height="24" fill="#202721"/>
+<path d="M2 27H638" stroke="#627463"/>
+<text x="14" y="19" font-size="13" fill="#dec087" font-family="monospace">about.txt</text>
+<g font-family="monospace" font-size="14"><g transform="translate(33 66) scale(2)"><g class="avatar"><g shape-rendering="crispEdges">
+<path d="M12 2H28V6H32V22H28V26H35V34H40V56H33V48H30V64H10V48H7V56H0V34H5V26H12V22H8V6H12Z" fill="#202522"/>
+<path d="M16 3H28V9H32V18H27V24H15V21H11V10H16Z" fill="#a7aea6"/>
+<path d="M12 11H31V15H12Z" fill="#26332d"/><path d="M20 12H29V14H20Z" fill="#9effcb"/>
+<path d="M5 28H13V38H5ZM27 28H35V38H27Z" fill="#792637"/>
+<path d="M7 28H13V31H7ZM27 28H33V31H27Z" fill="#d0a964"/>
+<path d="M14 27H26V32H24V50H16V32H14Z" fill="#485b50"/>
+<path d="M18 36H23V41H18Z" fill="#8be6b4"/>
+<path class="leg-a" d="M10 60H19V74H7V69H10Z" fill="#879087"/>
+<path class="leg-b" d="M22 60H31V69H34V74H22Z" fill="#596a60"/>
+</g></g></g><path d="M131 44V345" stroke="#455e50"/><text x="148" y="59" fill="#ddbd80">Role</text><text x="275" y="59" fill="#e9efe7">Aerospace Engineering undergraduate</text><path d="M148 69H620" stroke="#2f4037"/><text x="148" y="87" fill="#ddbd80">Interests</text><text x="275" y="87" fill="#e9efe7">Aerospace, physics, mathematics,</text><text x="275" y="105" fill="#e9efe7">and computational science</text><path d="M148 115H620" stroke="#2f4037"/><text x="148" y="133" fill="#ddbd80">Engineering</text><text x="275" y="133" fill="#e9efe7">Aerodynamics, propulsion,</text><text x="275" y="151" fill="#e9efe7">thermal sciences and CFD</text><path d="M148 161H620" stroke="#2f4037"/><text x="148" y="179" fill="#ddbd80">Development</text><text x="275" y="179" fill="#e9efe7">Scientific software, numerical</text><text x="275" y="197" fill="#e9efe7">methods and simulation</text><path d="M148 207H620" stroke="#2f4037"/><text x="148" y="225" fill="#ddbd80">Languages</text><text x="275" y="225" fill="#e9efe7">Python, TypeScript and JavaScript</text><path d="M148 235H620" stroke="#2f4037"/><text x="148" y="253" fill="#ddbd80">Tools</text><text x="275" y="253" fill="#e9efe7">SOLIDWORKS, React, Node.js, Git and GitHub</text><path d="M148 263H620" stroke="#2f4037"/><text x="148" y="281" fill="#ddbd80">Philosophy</text><text x="275" y="281" fill="#e9efe7">First principles, experimentation</text><text x="275" y="299" fill="#e9efe7">and verification</text><path d="M148 309H620" stroke="#2f4037"/><text x="148" y="327" fill="#ddbd80">Direction</text><text x="275" y="327" fill="#e9efe7">Open-source engineering and</text><text x="275" y="345" fill="#e9efe7">intelligent computational systems</text><path d="M148 355H620" stroke="#2f4037"/></g>
+</svg>
