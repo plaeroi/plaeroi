@@ -1,63 +1,43 @@
-![AAKASH · PLAEROI. Aerospace engineering × computational science.](assets/profile-banner.svg)
+<p align="center"><img src="assets/profile-banner.svg" width="100%" alt="AAKASH · PLAEROI — Aerospace engineering × computational science." /></p>
 
-# About me
+<p align="center"><img src="assets/identity.svg" width="100%" alt="Aerospace engineering undergraduate. Interests: physical systems, computational science, applied mathematics and scientific software. First-principles thinking, experimentation and verification." /></p>
 
-I’m an **aerospace engineering undergraduate** interested in how aircraft and other physical systems behave. I use mathematics, simulation and visualization to connect physical principles with models I can examine and test.
+I explore how physical systems behave and how mathematics, simulation and software can help us understand them. I enjoy working from the governing equations, implementing numerical methods and examining what the results actually mean.
 
-## Academic foundations
+## Foundations and interests
 
-<img src="assets/discipline-panels.svg" alt="" />
+<p align="center"><img src="assets/discipline-panels.svg" width="100%" alt="Aerospace engineering, mathematics, physics, software engineering and intelligent systems." /></p>
 
-- **Aerospace engineering** · Aerodynamics, flight mechanics, aircraft performance, propulsion, thermal sciences and engineering design.
-- **Mathematics** · Differential equations, linear algebra, numerical analysis, optimization and computational modelling.
-- **Physics** · Fluid mechanics, thermodynamics, heat transfer, electromagnetic phenomena and interactions between physical processes.
+- **Aerospace:** Aerodynamics, flight mechanics, aircraft performance, propulsion, thermal sciences and engineering design.
+- **Mathematics and physics:** Differential equations, linear algebra, numerical analysis, fluid mechanics, thermodynamics, heat transfer, electromagnetic phenomena and multiphysics.
+- **Computational engineering:** CFD, numerical solvers, optimization, digital twins and scientific visualization.
 
-## Computational engineering
+<p align="center"><img src="assets/sovereign-core.svg" width="100%" alt="An emerald armillary within an engraved Gothic sanctuary." /></p>
 
-![Emerald armillary suspended in interlocking titanium rings](assets/sovereign-core.svg)
+## Computing and design
 
-A change in grid spacing, time step or boundary condition can change what a solver reveals about a physical system. I’m interested in how numerical experiments and visualization can help me tell which features follow from the model and which depend on the numerical method.
+<p align="center"><img src="assets/toolkit.svg" width="100%" alt="Python, TypeScript, JavaScript, React, Node.js, Git and GitHub." /></p>
 
-## Scientific software and toolkit
+I use **SOLIDWORKS** for CAD and geometry, **Python** for numerical experiments and data analysis, and **TypeScript, JavaScript, React and Node.js** for engineering interfaces and tooling. Git and GitHub support version control, documentation and reproducible workflows.
 
-<img src="assets/toolkit.svg" alt="" />
+My interests include modular scientific software, simulation interfaces, data processing and open engineering infrastructure.
 
-I’m learning how to turn numerical methods into tools that other people can inspect and use. I’m interested in modular solvers, engineering interfaces and workflows that make it easy to process data, compare runs and reproduce an analysis.
+## Interdisciplinary thinking
 
-- **Design and simulation** · SOLIDWORKS for CAD and geometry. I’m exploring CFD, numerical simulation and physics-based modelling.
-- **Programming** · Python for numerical experiments and data analysis. TypeScript, JavaScript, React and Node.js for web interfaces and tooling.
-- **Technical workflows** · Git and GitHub for version control, along with scientific visualization, documentation, reproducible examples and verification checks.
+<p align="center"><img src="assets/interdisciplinary-network.svg" width="100%" alt="Connections between aerospace engineering, mathematics, physics, computer science, scientific computing and intelligent systems." /></p>
 
-## How my interests connect
+I am especially curious about coupled phenomena such as heating and fluid flow, how observations can update digital twins, and how intelligent methods can support design exploration. I want to understand how changes in mesh resolution, time step, assumptions and boundary conditions affect an engineering decision.
 
-![Links between aerospace engineering, mathematics, physics, computer science, scientific computing and intelligent systems](assets/interdisciplinary-network.svg)
+<p align="center"><img src="assets/technical-divider.svg" width="100%" alt="" /></p>
 
-I’m curious about problems that span disciplines, such as how heating changes a flow field and how that flow changes heat transfer. I’m also interested in using observations to update a digital twin and exploring how intelligent methods can help search large design spaces.
+## Approach and principles
 
-## How I approach problems
+<p align="center"><img src="assets/engineering-method.svg" width="100%" alt="Question, understand, formulate, model, compute, analyze, verify and refine." /></p>
 
-<img src="assets/engineering-method.svg" alt="" />
+I learn through small experiments, return to first principles when results are unexpected and check units in simple cases, compare models with references and document assumptions and limits. I value mathematical consistency, scientific integrity, transparency, reproducibility and open collaboration.
 
-**Question → Understand → Formulate → Model → Compute → Analyze → Verify → Refine**
+My long-term direction is to deepen my understanding of aerospace systems and develop accessible computational tools that connect engineering knowledge with practical software.
 
-I start by writing down the question, the relevant physics and the assumptions. Then I use a simple case to check units, mathematical consistency and solver behaviour. When a result surprises me, I revisit the formulation and test how sensitive the result is to inputs or numerical settings. I want the checks and limitations to be as easy to find as the result.
+<p align="center"><a href="https://github.com/plaeroi">GitHub</a> · <a href="https://github.com/plaeroi?tab=repositories">Repositories</a> · <a href="https://github.com/plaeroi#contribution-graph">Contributions</a></p>
 
-<img src="assets/technical-divider.svg" alt="" />
-
-## How I learn
-
-When I meet an unfamiliar idea, I like to work through a small example, implement it and return to the theory when the behaviour surprises me. That loop helps me find gaps in my understanding and ask better questions about how a system behaves.
-
-## Engineering values
-
-I want the tools I build to make their assumptions visible and their results reproducible. A worked example and clear documentation can help someone else check the mathematics, repeat the experiment or improve the implementation. I value open collaboration because it makes those checks easier to share.
-
-## Long-term direction
-
-I want to deepen my understanding of aerospace systems and contribute to scientific software that makes complex physical systems easier to investigate and design. I’m particularly interested in where computation, optimization and intelligent methods can make advanced engineering analysis more accessible.
-
-## Activity and connections
-
-[Contribution calendar](https://github.com/plaeroi#contribution-graph) · [GitHub profile](https://github.com/plaeroi)
-
-![Driven by curiosity. Grounded in physics. Built through computation.](assets/footer.svg)
+<p align="center"><img src="assets/footer.svg" width="100%" alt="Driven by curiosity. Grounded in physics. Built through computation." /></p>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Personal identity</title><desc id="desc">Aerospace engineering undergraduate, computational science, applied mathematics and scientific software. First principles, experimentation and verification.</desc>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c2b69b"/><stop offset=".5" stop-color="#605f59"/><stop offset="1" stop-color="#b9b9b5"/></linearGradient>
+    <linearGradient id="bg"><stop stop-color="#210b0e"/><stop offset=".46" stop-color="#0a0b0a"/><stop offset="1" stop-color="#081d11"/></linearGradient>
+    <radialGradient id="mist"><stop stop-color="#218450" stop-opacity=".33"/><stop offset="1" stop-color="#218450" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trace"><stop stop-color="#8f2631"/><stop offset=".5" stop-color="#c5a059"/><stop offset="1" stop-color="#4aaa72"/></linearGradient>
+    <clipPath id="clip"><rect x="4" y="4" width="1192" height="312" rx="5"/></clipPath>
+  </defs>
+  <style>
+    .mist{animation:drift 23s ease-in-out infinite;transform-origin:920px 160px}
+    .trace{animation:travel 12s linear infinite}
+    @keyframes drift{0%,100%{transform:translate(-12px,4px);opacity:.58}50%{transform:translate(35px,-14px);opacity:1}}
+    @keyframes travel{to{stroke-dashoffset:-340}}
+    @media(prefers-reduced-motion:reduce){.mist,.trace{animation:none}}
+  </style>
+  <rect width="1200" height="320" rx="6" fill="#090a09"/>
+  <rect x="4" y="4" width="1192" height="312" rx="5" fill="url(#bg)" stroke="#625b49"/>
+  <g clip-path="url(#clip)">
+    <ellipse class="mist" cx="1020" cy="185" rx="420" ry="195" fill="url(#mist)"/>
+    <g fill="none" stroke="url(#metal)" opacity=".22" stroke-width="2">
+      <path d="M870 304V136Q870 76 960 20Q1050 76 1050 136V304M903 304V144Q903 97 960 54Q1017 97 1017 144V304"/>
+      <path d="M1058 304V151Q1058 103 1130 57Q1202 103 1202 151V304M755 304V151Q755 103 827 57Q899 103 899 151"/>
+      <path d="M0 255H20L68 207V60L104 24H350M0 272H28L82 218V68L111 35H350"/>
+    </g>
+    <g fill="none" stroke="#a68c54" opacity=".6"><path d="M24 61V24H61M1176 61V24H1139M24 259V296H61M1176 259V296H1139"/><path d="M35 47V35H47M1165 47V35H1153M35 273V285H47M1165 273V285H1153"/></g>
+    <path d="M55 267H1145" stroke="#57534a"/><path d="M55 267H1145" stroke="url(#trace)" stroke-width="2.5" stroke-dasharray="55 285" class="trace"/>
+    <path d="M55 38H1145" stroke="url(#trace)" stroke-width="2" opacity=".8"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="78" y="85" font-size="22" letter-spacing="5" fill="#c5a059" font-weight="700">ABOUT ME</text>
+      <text x="76" y="142" font-size="43" fill="#eeeae1" font-weight="800">Aerospace engineering</text>
+      <text x="78" y="181" font-size="29" fill="#b8bcb8">Undergraduate · Scientific software</text>
+      <text x="78" y="225" font-size="24" fill="#e0ddd4">Physics • Mathematics • Computation</text>
+      <g transform="translate(820 104)" fill="#dce5dc">
+        <text font-size="20" font-weight="700" letter-spacing="2" fill="#7ad8a0">ENGINEERING VALUES</text>
+        <path d="M0 17H290" stroke="#4c7e61"/>
+        <text y="49" font-size="23">First principles</text>
+        <text y="84" font-size="23">Experimentation</text>
+        <text y="119" font-size="23">Verification</text>
+      </g>
+    </g>
+  </g>
+</svg>
