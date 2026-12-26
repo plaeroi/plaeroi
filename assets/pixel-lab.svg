@@ -13,13 +13,19 @@
 @keyframes gantry{0%,19%{transform:translateX(0)}81%,100%{transform:translateX(92px)}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}23%{opacity:.9}76%{opacity:.62}100%{opacity:0;transform:translateY(-39px)}}
 @keyframes starlight{to{opacity:.22}}
+.energy-trace{animation:trace-drive 5s linear infinite}
+.reactor-glint{transform-origin:320px 153px;animation:reactor-glint 8s ease-out infinite}
+.console-led{animation:console-led 3.2s steps(2,end) infinite alternate}
+@keyframes trace-drive{to{stroke-dashoffset:-70}}
+@keyframes reactor-glint{0%,58%,100%{opacity:0;transform:scale(.82)}65%{opacity:.85}85%{opacity:0;transform:scale(1.18)}}
+@keyframes console-led{to{opacity:.32}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x="1" y="1" width="638" height="328" fill="#101411" stroke="#4d5b50" stroke-width="2"/>
 <rect x="2" y="2" width="636" height="24" fill="#202721"/>
 <path d="M2 27H638" stroke="#627463"/>
 <text x="14" y="19" font-size="13" fill="#dec087" font-family="monospace">plaeroi.exe</text>
-<defs><radialGradient id="core"><stop stop-color="#bdffd0"/><stop offset=".27" stop-color="#3feb93" stop-opacity=".78"/><stop offset="1" stop-color="#086744" stop-opacity="0"/></radialGradient></defs>
+<defs><radialGradient id="core"><stop stop-color="#e5ffeb"/><stop offset=".27" stop-color="#48ff71" stop-opacity=".78"/><stop offset="1" stop-color="#13b94b" stop-opacity="0"/></radialGradient></defs>
 <rect x="14" y="39" width="612" height="278" fill="#111816"/>
 <g transform="translate(36 48)" shape-rendering="crispEdges">
 <path d="M0 203V68H9V51H22V38H36V25H54V13H71V2H101V13H118V25H136V38H150V51H163V68H172V203Z" fill="#090f10" stroke="#52635a" stroke-width="5"/>
@@ -34,18 +40,21 @@
 <path d="M219 244V68H243V52H398V68H422V244Z" fill="#1d2822" stroke="#4c6151" stroke-width="4"/>
 <path d="M249 228V97H265V79H375V97H391V228Z" fill="#0b1210" stroke="#807456" stroke-width="5"/>
 <circle class="engine-pulse" cx="320" cy="153" r="86" fill="url(#core)"/>
+<path class="energy-trace" d="M254 152L274 109H366L386 152L366 194H274Z" fill="none" stroke="#50ff79" stroke-width="2" stroke-dasharray="9 26" opacity=".82"/>
+<path class="reactor-glint" d="M304 121H336L352 153L336 185H304L288 153Z" fill="none" stroke="#d2ffe0" stroke-width="2" opacity="0"/>
+<path class="console-led" d="M51 251h4v4h-4zm9 0h4v4h-4zm465 2h4v4h-4zm9 0h4v4h-4z" fill="#80ff9e"/>
 <g class="rotor" fill="none">
 <path d="M298 102H342L370 130V174L342 202H298L270 174V130Z" stroke="#91e0ad" stroke-width="3"/>
-<path d="M320 95V112M320 193V211M263 152H280M360 152H378" stroke="#d9b574" stroke-width="8"/>
+<path d="M320 95V112M320 193V211M263 152H280M360 152H378" stroke="#ffd893" stroke-width="8"/>
 </g>
-<path d="M309 127H331V136H342V165H331V176H309V165H298V136H309Z" fill="#81f5ad"/>
+<path d="M309 127H331V136H342V165H331V176H309V165H298V136H309Z" fill="#70ff8c"/>
 <path d="M315 137H325V164H315Z" fill="#d7ffdf"/>
 <path d="M24 251H616V316H24Z" fill="#191e1b"/>
 <path d="M15 255H625M15 297H625M114 316L162 255M510 255L565 316" stroke="#435349" stroke-width="2"/>
-<path d="M41 241V202H132V241H144V272H31V241ZM495 242V204H590V242H605V270H481V242Z" fill="#6f2231" stroke="#bc985d" stroke-width="3"/>
+<path d="M41 241V202H132V241H144V272H31V241ZM495 242V204H590V242H605V270H481V242Z" fill="#902836" stroke="#e0ad61" stroke-width="3"/>
 <path d="M49 208H125V239H49Z M503 210H582V239H503Z" fill="#081510"/>
-<path class="monitor" d="M54 226H69L78 217L88 229L101 220H119 M508 229H528V218H542V226H559V216H576" fill="none" stroke="#86f3b3" stroke-width="2"/>
-<path d="M39 249H137M488 249H598" stroke="#c6a26a" stroke-width="3"/>
+<path class="monitor" d="M54 226H69L78 217L88 229L101 220H119 M508 229H528V218H542V226H559V216H576" fill="none" stroke="#7dff9c" stroke-width="2"/>
+<path d="M39 249H137M488 249H598" stroke="#ffd088" stroke-width="3"/>
 </g>
 <g class="mist" fill="#64b599" opacity=".13"><path d="M35 267H171V261H308V267H377V275H236V280H72V275H35ZM361 237H507V233H557V239H604V245H436V243H361Z"/></g>
 <g class="engine-pulse" fill="#a2ffd2"><rect x="256" y="129" width="3" height="3"/><rect x="355" y="105" width="2" height="2"/><rect x="382" y="179" width="3" height="3"/></g>
