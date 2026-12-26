@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/pixel-lab.svg" width="100%" alt="AAKASH. An engineer in a nighttime aerospace laboratory with an emerald reactor." /></p>
+<p align="center"><img src="assets/pixel-lab.svg" width="100%" alt="AAKASH. An engineer in a nighttime aerospace laboratory with an cyan reactor." /></p>
 
 <p align="center"><img src="assets/pixel-dossier.svg" width="100%" alt="Role: Aerospace Engineering undergraduate; Interests: Aerospace, physics, mathematics, and computational science; Engineering: Aerodynamics, propulsion, thermal sciences and CFD; Development: Scientific software, numerical methods and simulation; Languages: Python, TypeScript and JavaScript; Tools: SOLIDWORKS, React, Node.js, Git and GitHub; Philosophy: First principles, experimentation and verification; Direction: Open-source engineering and intelligent computational systems." /></p>
 
@@ -16,7 +16,7 @@ I’m an **aerospace engineering undergraduate** interested in how aircraft and 
 
 ## Computational engineering
 
-<p align="center"><img src="assets/sovereign-core.svg" width="100%" alt="The Sovereign Core, with rotating rings and emerald light inside an aerospace test rig." /></p>
+<p align="center"><img src="assets/sovereign-core.svg" width="100%" alt="The Sovereign Core, with rotating rings and cyan light inside an aerospace test rig." /></p>
 
 A change in grid spacing, time step or boundary condition can change what a solver reveals about a physical system. I’m interested in how numerical experiments and visualization can help me tell which features follow from the model and which depend on the numerical method.
 
