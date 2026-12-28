@@ -2,22 +2,22 @@
 <title id="title">Animated aerospace hangar with a suspended aircraft and robotic inspection cart</title>
 <style>
 .carriage{animation:travel 14s ease-in-out infinite alternate}
-.ship{animation:suspension 4s ease-in-out infinite alternate}
+.ship{transform-origin:320px 106px;animation:suspension 6s ease-in-out infinite}
 .pulse{animation:beacon 2.8s steps(2,end) infinite}
 .runway{animation:runway 4s linear infinite}
 .cart{animation:cart 11s ease-in-out infinite alternate}
 .scan{animation:inspect 3.5s ease-in-out infinite alternate}
-@keyframes travel{0%,14%{transform:translateX(-45px)}86%,100%{transform:translateX(45px)}}
-@keyframes suspension{to{transform:translateY(7px)}}
+@keyframes travel{0%,14%{transform:translateX(-82px)}86%,100%{transform:translateX(82px)}}
+@keyframes suspension{0%,100%{transform:translateY(3px) rotate(-3deg)}25%{transform:translateY(16px) rotate(5deg)}50%{transform:translateY(6px) rotate(2deg)}75%{transform:translateY(12px) rotate(-5deg)}}
 @keyframes beacon{50%{opacity:.24}}
 @keyframes runway{to{stroke-dashoffset:-20}}
 @keyframes cart{to{transform:translateX(164px)}}
 @keyframes inspect{to{transform:translateX(34px);opacity:.24}}
-.cable{transform-origin:320px 72px;animation:tether 4s ease-in-out infinite alternate}
+.cable{transform-origin:320px 72px;animation:tether 6s ease-in-out infinite}
 .floor-sweep{animation:sweep 9s ease-in-out infinite alternate}
 .status-trace{animation:trace 3.6s linear infinite}
 .diagnostic{animation:diagnostic 5s steps(3,end) infinite}
-@keyframes tether{to{transform:scaleY(1.24)}}
+@keyframes tether{0%,100%{transform:scaleY(1.09)}25%{transform:scaleY(1.47)}50%{transform:scaleY(1.18)}75%{transform:scaleY(1.35)}}
 @keyframes sweep{0%,18%{transform:translateX(0);opacity:.12}82%,100%{transform:translateX(420px);opacity:.5}}
 @keyframes trace{to{stroke-dashoffset:-36}}
 @keyframes diagnostic{50%{opacity:.28}}
@@ -55,4 +55,8 @@
   <path d="M132 218H139V222H132Z" fill="#40ff6c"/>
 </g>
 <path class="pulse" d="M37 90H44V97H37ZM597 90H604V97H597ZM37 165H44V172H37ZM597 165H604V172H597Z" fill="#ff4636"/>
+<g fill="none" stroke="#39ff5c" pointer-events="none" aria-hidden="true">
+  <rect x="2" y="2" width="636" height="256" stroke-width="7" opacity=".09"/>
+  <rect x="2" y="2" width="636" height="256" stroke-width="4" opacity=".18"/>
+</g>
 </svg>
