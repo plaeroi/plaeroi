@@ -8,9 +8,9 @@
 @keyframes beam{0%,46%,80%,100%{opacity:0}57%,69%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect x="1" y="1" width="638" height="118" fill="#121713" stroke="#4d5b51" stroke-width="2"/>
+<rect x="1" y="1" width="638" height="118" fill="#121713" stroke="#39ff5c" stroke-width="2"/>
 <rect x="2" y="2" width="636" height="24" fill="#242e27"/>
-<path d="M2 27H638" stroke="#627467"/>
+<path d="M2 27H638" stroke="#39ff5c"/>
 <text x="14" y="19" font-size="13" fill="#f4d087" font-family="monospace">hangar</text>
 <path d="M17 107H623" stroke="#5a7662"/>
 <g class="patrol"><g transform="translate(0 50) scale(.72)"><g shape-rendering="crispEdges">

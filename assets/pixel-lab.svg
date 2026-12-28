@@ -21,9 +21,9 @@
 @keyframes console-led{to{opacity:.32}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect x="1" y="1" width="638" height="328" fill="#121713" stroke="#4d5b51" stroke-width="2"/>
+<rect x="1" y="1" width="638" height="328" fill="#121713" stroke="#39ff5c" stroke-width="2"/>
 <rect x="2" y="2" width="636" height="24" fill="#242e27"/>
-<path d="M2 27H638" stroke="#627467"/>
+<path d="M2 27H638" stroke="#39ff5c"/>
 <text x="14" y="19" font-size="13" fill="#f4d087" font-family="monospace">plaeroi.exe</text>
 <defs><radialGradient id="core"><stop stop-color="#e5ffeb"/><stop offset=".27" stop-color="#2eff5f" stop-opacity=".78"/><stop offset="1" stop-color="#13d841" stop-opacity="0"/></radialGradient></defs>
 <rect x="14" y="39" width="612" height="278" fill="#131c16"/>

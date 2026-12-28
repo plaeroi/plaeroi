@@ -13,27 +13,38 @@
 @keyframes runway{to{stroke-dashoffset:-20}}
 @keyframes cart{to{transform:translateX(164px)}}
 @keyframes inspect{to{transform:translateX(34px);opacity:.24}}
+.cable{transform-origin:320px 72px;animation:tether 4s ease-in-out infinite alternate}
+.floor-sweep{animation:sweep 9s ease-in-out infinite alternate}
+.status-trace{animation:trace 3.6s linear infinite}
+.diagnostic{animation:diagnostic 5s steps(3,end) infinite}
+@keyframes tether{to{transform:scaleY(1.24)}}
+@keyframes sweep{0%,18%{transform:translateX(0);opacity:.12}82%,100%{transform:translateX(420px);opacity:.5}}
+@keyframes trace{to{stroke-dashoffset:-36}}
+@keyframes diagnostic{50%{opacity:.28}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>
   <radialGradient id="glow"><stop stop-color="#38ff66" stop-opacity=".35"/><stop offset="1" stop-color="#38ff66" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="640" height="260" fill="#101311"/>
-<rect x="1" y="1" width="638" height="258" rx="2" fill="none" stroke="#67625b"/>
-<path d="M2 28H638M18 203H622" stroke="#69635d"/>
+<rect x="1" y="1" width="638" height="258" rx="2" fill="none" stroke="#39ff5c"/>
+<path d="M2 28H638M18 203H622" stroke="#39ff5c"/>
 <text x="18" y="19" font-size="13" font-family="monospace" fill="#ffc586">hangar / inspection bay</text>
 <path d="M23 200V85L69 44H571L617 85V200M64 200V89L105 58H535L576 89V200M125 200V91L158 69H482L515 91V200" fill="none" stroke="#323c33" stroke-width="5"/>
 <path d="M53 72H587M146 80H494" stroke="#69625a" stroke-width="3"/>
 <ellipse cx="320" cy="170" rx="139" ry="75" fill="url(#glow)"/>
 <path d="M18 239H622M219 255L281 203M421 255L359 203" fill="none" stroke="#36423b"/>
 <path class="runway" d="M31 240H609" stroke="#40ff6c" stroke-width="2" stroke-dasharray="6 14"/>
+<path class="status-trace" d="M57 72H583" fill="none" stroke="#39ff5c" stroke-dasharray="4 14" opacity=".78"/>
+<path class="floor-sweep" d="M85 207H105L143 235H111Z" fill="#39ff5c" opacity=".24"/>
 <g class="carriage">
-  <path d="M304 72V101M337 72V101" stroke="#979b8e" stroke-width="2"/>
+  <path class="cable" d="M304 72V106M337 72V106" stroke="#979b8e" stroke-width="2"/>
   <path d="M294 66H346V80H294Z" fill="#9e2b21" stroke="#f27a54"/>
   <g class="ship" shape-rendering="crispEdges">
     <path d="M314 104H327V115H343V128H365V138H387V145H404V154H381V161H353V169H338V177H303V169H288V161H260V154H237V145H254V138H276V128H298V115H314Z" fill="#343d35" stroke="#adb3a4" stroke-width="2"/>
     <path d="M316 122H326V145H333V155H309V145H316Z" fill="#101711" stroke="#40ff6c"/>
     <path d="M249 148H269V152H249ZM372 148H392V152H372Z" fill="#ff382d"/>
+    <path class="diagnostic" d="M289 147H294V151H289ZM347 147H352V151H347Z" fill="#ff453a"/>
     <path class="pulse" d="M305 168H335V174H305Z" fill="#40ff6c"/>
   </g>
 </g>

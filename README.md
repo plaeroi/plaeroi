@@ -30,8 +30,6 @@ I’m learning how to turn numerical methods into tools that other people can in
 - **Programming** · Python for numerical experiments and data analysis. TypeScript, JavaScript, React and Node.js for web interfaces and tooling.
 - **Technical workflows** · Git and GitHub for version control, along with scientific visualization, documentation, reproducible examples and verification checks.
 
-<p align="center"><img src="assets/pixel-hangar.svg" width="100%" alt="An aircraft hangs from a moving gantry while a robotic cart scans the hangar beneath it." /></p>
-
 ## How my interests connect
 
 I’m curious about problems that span disciplines, such as how heating changes a flow field and how that flow changes heat transfer. I’m also interested in using observations to update a digital twin and exploring how intelligent methods can help search large design spaces.
@@ -55,5 +53,7 @@ I want the tools I build to make their assumptions visible and their results rep
 I want to deepen my understanding of aerospace systems and contribute to scientific software that makes complex physical systems easier to investigate and design. I’m particularly interested in where computation, optimization and intelligent methods can make advanced engineering analysis more accessible.
 
 <p align="center"><a href="https://github.com/plaeroi#contribution-graph"><img src="assets/pixel-activity.svg" width="100%" alt="Public GitHub contribution calendar snapshot through 2026-12-26. 8 active days. Click for live contributions." /></a></p>
+
+<p align="center"><img src="assets/pixel-hangar.svg" width="100%" alt="An aircraft hangs from a moving gantry while a robotic cart scans the hangar beneath it." /></p>
 
 <p align="center"><img src="assets/pixel-footer.svg" width="100%" alt="A pixel engineer walks along a platform with a hovering robot." /></p>
