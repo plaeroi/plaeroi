@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="144" viewBox="0 0 720 144" role="img" aria-labelledby="title">
+<title id="title">A grayscale software terminal with three connected tool groups</title>
+<style>
+
+.blink{opacity:0;animation:blink 8s steps(1) infinite}
+.breathe{transform-origin:12px 29px;animation:breathe 4s steps(2,end) infinite alternate}
+.turn{animation:turn 15s steps(1) infinite}
+.bot{animation:hover 3s ease-in-out infinite alternate}
+.arm-b,.walk-b,.walk-c,.walk-d{opacity:0}
+.arm-a{animation:arm-a 1.3s steps(1) infinite}.arm-b{animation:arm-b 1.3s steps(1) infinite}
+.walk-a{animation:gait 960ms steps(1) infinite}.walk-b{animation:gait 960ms steps(1) -240ms infinite}
+.walk-c{animation:gait 960ms steps(1) -480ms infinite}.walk-d{animation:gait 960ms steps(1) -720ms infinite}
+@keyframes blink{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
+@keyframes breathe{to{transform:scaleY(.955)}}
+@keyframes turn{0%,72%,92%,100%{transform:translateX(0)}73%,91%{transform:translateX(-2px)}}
+@keyframes hover{to{transform:translateY(-4px)}}
+@keyframes gait{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes arm-a{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes arm-b{0%{opacity:0}50%,100%{opacity:1}}
+
+
+.pipeline{animation:code 6s linear infinite}@keyframes code{to{stroke-dashoffset:-112}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;offset-path:none!important}}
+</style>
+<g shape-rendering="crispEdges"><rect x="0" y="0" width="720" height="144" fill="#090909"/><rect x="8" y="8" width="704" height="128" fill="#151515"/><rect x="8" y="8" width="704" height="25" fill="#292929"/><text x="22" y="26" fill="#e5e5e5" font-size="14" font-family="monospace">Software workstation</text><path d="M240 48V118M478 48V118" fill="none" stroke="#505050" class="" /><text x="22" y="60" fill="#f5f5f5" font-size="14" font-family="monospace">01  /  COMPUTE</text><text x="22" y="85" fill="#c9c9c9" font-size="13" font-family="monospace">Numerical experiments</text><text x="22" y="110" fill="#e5e5e5" font-size="11" font-family="monospace">Python · TypeScript · JavaScript</text><text x="253" y="60" fill="#f5f5f5" font-size="14" font-family="monospace">02  /  DESIGN</text><text x="253" y="85" fill="#c9c9c9" font-size="13" font-family="monospace">Geometry and modelling</text><text x="253" y="110" fill="#e5e5e5" font-size="11" font-family="monospace">SOLIDWORKS · CAD</text><text x="490" y="60" fill="#f5f5f5" font-size="14" font-family="monospace">03  /  CONNECT</text><text x="490" y="85" fill="#c9c9c9" font-size="13" font-family="monospace">Interfaces and workflows</text><text x="490" y="110" fill="#e5e5e5" font-size="11" font-family="monospace">React · Node.js · Git · GitHub</text><path d="M22 123H698" fill="none" stroke="#505050" class="" /><path d="M22 123H698" fill="none" stroke="#c9c9c9" class="pipeline" stroke-dasharray="12 44"/></g>
+</svg>

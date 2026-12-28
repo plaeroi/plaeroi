@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="87" viewBox="0 0 720 87" role="img" aria-labelledby="title">
+<title id="title">Eight engineering steps connected by a path that returns to the first question</title>
+<style>
+
+.blink{opacity:0;animation:blink 8s steps(1) infinite}
+.breathe{transform-origin:12px 29px;animation:breathe 4s steps(2,end) infinite alternate}
+.turn{animation:turn 15s steps(1) infinite}
+.bot{animation:hover 3s ease-in-out infinite alternate}
+.arm-b,.walk-b,.walk-c,.walk-d{opacity:0}
+.arm-a{animation:arm-a 1.3s steps(1) infinite}.arm-b{animation:arm-b 1.3s steps(1) infinite}
+.walk-a{animation:gait 960ms steps(1) infinite}.walk-b{animation:gait 960ms steps(1) -240ms infinite}
+.walk-c{animation:gait 960ms steps(1) -480ms infinite}.walk-d{animation:gait 960ms steps(1) -720ms infinite}
+@keyframes blink{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
+@keyframes breathe{to{transform:scaleY(.955)}}
+@keyframes turn{0%,72%,92%,100%{transform:translateX(0)}73%,91%{transform:translateX(-2px)}}
+@keyframes hover{to{transform:translateY(-4px)}}
+@keyframes gait{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes arm-a{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes arm-b{0%{opacity:0}50%,100%{opacity:1}}
+
+
+.cycle{animation:cycle 12s linear infinite}
+@keyframes cycle{0%{transform:translate(0,0)}70%{transform:translate(623px,0)}74%{transform:translate(623px,33px)}96%{transform:translate(0,33px)}100%{transform:translate(0,0)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;offset-path:none!important}}
+</style>
+<g shape-rendering="crispEdges"><rect x="0" y="0" width="720" height="87" fill="#090909"/><path d="M48 42H671V75H48V42" fill="none" stroke="#505050" class="" /><path d="M48 75H671" fill="none" stroke="#383838" class="" /><rect x="44" y="38" width="8" height="8" fill="#c9c9c9"/><text x="20.8" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Question</text><rect x="133" y="38" width="8" height="8" fill="#c9c9c9"/><text x="103.0" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Understand</text><rect x="222" y="38" width="8" height="8" fill="#c9c9c9"/><text x="195.4" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Formulate</text><rect x="311" y="38" width="8" height="8" fill="#c9c9c9"/><text x="298.0" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Model</text><rect x="400" y="38" width="8" height="8" fill="#c9c9c9"/><text x="380.2" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Compute</text><rect x="489" y="38" width="8" height="8" fill="#c9c9c9"/><text x="469.2" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Analyze</text><rect x="578" y="38" width="8" height="8" fill="#c9c9c9"/><text x="561.6" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Verify</text><rect x="667" y="38" width="8" height="8" fill="#c9c9c9"/><text x="650.6" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Refine</text><g transform="" class="cycle"><rect x="45" y="39" width="6" height="6" fill="#f5f5f5"/></g></g>
+</svg>

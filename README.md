@@ -1,59 +1,52 @@
-<p align="center"><img src="assets/pixel-lab.svg" width="100%" alt="AAKASH. An engineer in a nighttime aerospace laboratory with an green reactor." /></p>
+<p align="center"><img src="assets/silent-observatory.svg" width="100%" alt="AAKASH · Aerospace Engineering × Computational Science. An engineer and a small robot watch a rainy mountain city from a nighttime observatory." /></p>
 
-<p align="center"><img src="assets/pixel-dossier.svg" width="100%" alt="Role: Aerospace Engineering undergraduate; Interests: Aerospace, physics, mathematics, and computational science; Engineering: Aerodynamics, propulsion, thermal sciences and CFD; Development: Scientific software, numerical methods and simulation; Languages: Python, TypeScript and JavaScript; Tools: SOLIDWORKS, React, Node.js, Git and GitHub; Philosophy: First principles, experimentation and verification; Direction: Open-source engineering and intelligent computational systems." /></p>
+<p align="center"><img src="assets/silent-archive.svg" width="100%" alt="Personal archive showing an aerospace engineering undergraduate’s interests in physics, mathematics, computational science, and open engineering tools." /></p>
+
+I’m an **aerospace engineering undergraduate** interested in how aircraft and other physical systems behave. I like tracing an observation back to the physics and seeing whether I can turn that reasoning into a calculation or a simulation I can test.
+
+## Study room
+
+<p align="center"><img src="assets/silent-study.svg" width="100%" alt="The engineer reads at a desk beside a lamp, books, and an aircraft sketch." /></p>
+
+**Aerospace.** I study aerodynamics, flight mechanics, aircraft performance, stability and control, propulsion, and vehicle design. I’m also interested in reusable vehicles and how fluid mechanics, thermodynamics, heat transfer, cryogenics, and thermal protection affect their design.
+
+**Mathematics and physics.** Differential equations and linear algebra help me describe how a system changes. Numerical analysis helps me ask where the approximation breaks down. I’m particularly drawn to problems where the physics interact, such as heat transfer changing a flow field and the flow changing the rate of heat transfer.
+
+## Computational laboratory
+
+<p align="center"><img src="assets/silent-workbench.svg" width="100%" alt="Conceptual flow lines, a refining mesh, and a state-estimation trace appear on three monitors while the engineer types." /></p>
+
+In CFD, changing a mesh, time step, or boundary condition can change what the solver predicts. I’m exploring finite difference, finite volume, and panel methods to understand how those choices affect accuracy. I’m also interested in computational physics, electromagnetic and thermal modelling, sensitivity analysis, optimization, and using visualization to find out why a result changed.
+
+## Aerospace hangar
+
+<p align="center"><img src="assets/silent-hangar.svg" width="100%" alt="A moving crane carries an aircraft past an engineer and a scanning inspection robot." /></p>
+
+I use SOLIDWORKS to explore how geometry and assemblies fit together. CAD and simulation raise different questions about the same object. A shape that is easy to assemble may still be hard to mesh, and a geometric detail can matter to one physical model while making little difference to another.
+
+## Software workstation
+
+<p align="center"><img src="assets/silent-software.svg" width="100%" alt="An animated terminal connects numerical experiments, engineering design, and software workflows." /></p>
+
+- **Computing** · Python for numerical experiments and data processing. TypeScript and JavaScript for engineering interfaces.
+- **Design** · SOLIDWORKS, CAD, assemblies, and an interest in computational geometry and meshing.
+- **Development** · React, Node.js, Git, and GitHub. I’m exploring APIs, modular solvers, and 2D and 3D scientific visualization.
+- **Scientific workflows** · Technical documentation, reproducible examples, verification, and connecting engineering tools through APIs and the Model Context Protocol (MCP).
+
+## How I work and learn
+
+<p align="center"><img src="assets/silent-method.svg" width="100%" alt="Question, understand, formulate, model, compute, analyze, verify, refine. The path returns to the first step." /></p>
+
+I start with the physical question, write down my assumptions, and check that the equations and units are consistent. I work through a simple case before trusting a complicated result. When a result surprises me, I vary an input, mesh, or time step and compare against a reference where one exists. That often sends me back to a part of the theory I thought I understood.
+
+I want someone else to be able to repeat the calculation, see its limitations, and improve it. A clear worked example can be as important as the implementation.
+
+## Beyond the observatory
+
+I’m exploring how observations, state estimation, and predictive models could help a digital twin stay connected to a real system. Optimization and AI-assisted engineering interest me for similar reasons. Both raise questions about how we inspect a result and decide whether it is useful. Long term, I want to build accessible scientific software that connects aerospace engineering, numerical methods, and transparent computational workflows.
+
+<p align="center"><a href="https://github.com/plaeroi#contribution-graph"><img src="assets/silent-activity.svg" width="100%" alt="Public contribution-calendar snapshot through December 26, 2026. Eight days with activity in the displayed calendar. Open GitHub for current activity." /></a></p>
 
 <p align="center"><a href="https://github.com/plaeroi">GitHub</a> · <a href="https://github.com/plaeroi#contribution-graph">Live contributions</a></p>
 
-## About me
-
-I’m an **aerospace engineering undergraduate** interested in how aircraft and other physical systems behave. I use mathematics, simulation and visualization to connect physical principles with models I can examine and test.
-
-## Academic foundations
-
-- **Aerospace engineering** · Aerodynamics, flight mechanics, aircraft performance, propulsion, thermal sciences and engineering design.
-- **Mathematics** · Differential equations, linear algebra, numerical analysis, optimization and computational modelling.
-- **Physics** · Fluid mechanics, thermodynamics, heat transfer, electromagnetic phenomena and interactions between physical processes.
-
-## Computational engineering
-
-<p align="center"><img src="assets/sovereign-core.svg" width="100%" alt="The Sovereign Core, with rotating rings and green light inside an aerospace test rig." /></p>
-
-A change in grid spacing, time step or boundary condition can change what a solver reveals about a physical system. I’m interested in how numerical experiments and visualization can help me tell which features follow from the model and which depend on the numerical method.
-
-## Scientific software and toolkit
-
-<p align="center"><img src="assets/toolkit.svg" width="100%" alt="Toolkit with Python, TypeScript, JavaScript, React, Node.js, Git and GitHub." /></p>
-
-I’m learning how to turn numerical methods into tools that other people can inspect and use. I’m interested in modular solvers, engineering interfaces and workflows that make it easy to process data, compare runs and reproduce an analysis.
-
-- **Design and simulation** · SOLIDWORKS for CAD and geometry. I’m exploring CFD, numerical simulation and physics-based modelling.
-- **Programming** · Python for numerical experiments and data analysis. TypeScript, JavaScript, React and Node.js for web interfaces and tooling.
-- **Technical workflows** · Git and GitHub for version control, along with scientific visualization, documentation, reproducible examples and verification checks.
-
-## How my interests connect
-
-I’m curious about problems that span disciplines, such as how heating changes a flow field and how that flow changes heat transfer. I’m also interested in using observations to update a digital twin and exploring how intelligent methods can help search large design spaces.
-
-## How I approach problems
-
-**Question → Understand → Formulate → Model → Compute → Analyze → Verify → Refine**
-
-I start by writing down the question, the relevant physics and the assumptions. Then I use a simple case to check units, mathematical consistency and solver behaviour. When a result surprises me, I revisit the formulation and test how sensitive the result is to inputs or numerical settings. I want the checks and limitations to be as easy to find as the result.
-
-## How I learn
-
-When I meet an unfamiliar idea, I like to work through a small example, implement it and return to the theory when the behaviour surprises me. That loop helps me find gaps in my understanding and ask better questions about how a system behaves.
-
-## Engineering values
-
-I want the tools I build to make their assumptions visible and their results reproducible. A worked example and clear documentation can help someone else check the mathematics, repeat the experiment or improve the implementation. I value open collaboration because it makes those checks easier to share.
-
-## Long-term direction
-
-I want to deepen my understanding of aerospace systems and contribute to scientific software that makes complex physical systems easier to investigate and design. I’m particularly interested in where computation, optimization and intelligent methods can make advanced engineering analysis more accessible.
-
-<p align="center"><a href="https://github.com/plaeroi#contribution-graph"><img src="assets/pixel-activity.svg" width="100%" alt="Public GitHub contribution calendar snapshot through 2026-12-26. 8 active days. Click for live contributions." /></a></p>
-
-<p align="center"><img src="assets/pixel-hangar.svg" width="100%" alt="An aircraft hangs from a moving gantry while a robotic cart scans the hangar beneath it." /></p>
-
-<p align="center"><img src="assets/pixel-footer.svg" width="100%" alt="A pixel engineer walks along a platform with a hovering robot." /></p>
+<p align="center"><img src="assets/silent-horizon.svg" width="100%" alt="The engineer and robotic companion walk together along a quiet mountain overlook." /></p>
