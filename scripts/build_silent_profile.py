@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 from random import Random
 import re
+from math import pi, sin, cos
 from xml.etree import ElementTree as ET
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -51,36 +52,60 @@ MOTION = """
 .breathe{transform-origin:12px 29px;animation:breathe 4s steps(2,end) infinite alternate}
 .turn{animation:turn 15s steps(1) infinite}
 .bot{animation:hover 3s ease-in-out infinite alternate}
-.arm-b,.walk-b,.walk-c,.walk-d{opacity:0}
+.arm-b,.gait-frame{opacity:0}
+.gait-frame:first-of-type{opacity:1}
 .arm-a{animation:arm-a 1.3s steps(1) infinite}.arm-b{animation:arm-b 1.3s steps(1) infinite}
-.walk-a{animation:gait 960ms steps(1) infinite}.walk-b{animation:gait 960ms steps(1) -240ms infinite}
-.walk-c{animation:gait 960ms steps(1) -480ms infinite}.walk-d{animation:gait 960ms steps(1) -720ms infinite}
+.gait-frame{animation:gait .92s steps(1) var(--phase) infinite}
 @keyframes blink{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
 @keyframes breathe{to{transform:scaleY(.955)}}
 @keyframes turn{0%,72%,92%,100%{transform:translateX(0)}73%,91%{transform:translateX(-2px)}}
 @keyframes hover{to{transform:translateY(-4px)}}
-@keyframes gait{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes gait{0%{opacity:1}12.5%,100%{opacity:0}}
 @keyframes arm-a{0%{opacity:1}50%,100%{opacity:0}}
 @keyframes arm-b{0%{opacity:0}50%,100%{opacity:1}}
 """
+
+
+def gait_frames():
+    frames = []
+    for index in range(8):
+        angle = 2 * pi * index / 8
+        parts = []
+        for side, hip in ((-1,9),(1,17)):
+            stride = sin(angle) * side
+            lift = max(0,cos(angle)*side)
+            knee = hip + round(3 * stride)
+            ankle = hip + round(6 * stride)
+            foot_y = 44 - round(3 * lift)
+            shoulder = 5 if side < 0 else 21
+            hand = shoulder - round(5 * stride)
+            tone = 4 if side < 0 else 6
+            parts.append(shape(
+                f"M{hip-2} 36H{hip+2}L{knee+2} 40L{ankle+2} {foot_y}H{ankle+5}V{foot_y+2}H{ankle-2}L{knee-2} 40Z",
+                tone,
+            ))
+            parts.append(shape(
+                f"M{shoulder-1} 24H{shoulder+2}L{hand+2} 32V34H{hand-1}V32Z",
+                tone,
+            ))
+        frames.append(f'<g class="gait-frame" style="--phase:-{115*index}ms">{"".join(parts)}</g>')
+    return '<g class="gait">'+"".join(frames)+"</g>"
 
 
 def person(pose="stand"):
     hair = shape("M5 3H7V1H19V3H22V6H24V13H21V18H5V14H2V7H5Z",1)
     face = shape("M8 6H20V10H22V15H19V19H9V17H6V9H8Z",6)
     fringe = shape("M4 6H7V3H19V5H22V8H17V10H13V8H10V12H6V16H4Z",2)
+    fringe += shape("M6 5H9V3H16V4H12V6H9V8H6Z",4)+shape("M19 6H21V10H19Z",3)
+    face += shape("M8 12H10V16H13V18H9V16H8Z",5)+rect(19,14,2,1,7)
     head = group(hair+face+fringe+rect(17,12,2,1,0)+rect(20,12,1,1,0)+group(rect(17,12,4,1,6),cls="blink"),cls="turn")
     coat = shape("M7 20H19V22H23V31H21V38H4V30H2V24H7Z",2)
     coat += shape("M7 21H10V24H13V28H11V32H8V36H5V28H7ZM17 21H20V24H21V32H17V30H14V27H17Z",4)
     coat += rect(13,31,2,6,1)+rect(17,30,3,2,6)
+    coat += shape("M8 19H19V22H16V24H13V22H8Z",7)+shape("M12 22H15V29H13V26H12Z",6)
+    coat += shape("M5 33H9V35H7V37H4Z",5)+rect(15,34,4,1,3)
     if pose == "walk":
-        descriptions = (
-            ("M6 37H10L7 45H2V42H5ZM15 37H18L23 44H18L15 41Z", "M3 24H6V30L2 34H0V31Z","M21 24H23L26 30H23L20 28Z"),
-            ("M7 37H12V45H7ZM15 37H19V44H15Z", "M3 24H6V34H3Z","M21 24H24V32H21Z"),
-            ("M8 37H12L15 44H10L8 41ZM16 37H20L22 42H26V45H20Z","M3 24H6L9 29H6L3 28Z","M21 24H23V31L20 34H17V31Z"),
-            ("M8 37H13V44H8ZM15 37H19V45H15Z","M3 24H6V32H3Z","M21 24H24V33H21Z"),
-        )
-        limbs = "".join(group(shape(legs,5)+shape(back,3)+shape(front,6),cls=f"walk-{chr(97+i)}") for i,(legs,back,front) in enumerate(descriptions))
+        limbs = gait_frames()
     elif pose in ("read","type","inspect"):
         legs = "M7 37H22V42H17V46H12V41H7Z" if pose != "inspect" else "M6 37H12V46H6ZM15 37H21V46H15Z"
         reach = {"read":("M21 24H24V30H32V33H23V31H21Z","M21 24H24V28H30V25H33V30H25V32H21Z"),
@@ -234,17 +259,22 @@ def hangar():
     plane+=shape("M304 84H345V93H364V104H389V112H424V122H464V131H441V137H398V145H364V149H311V144H267V137H235V130H212V126H242V116H270V107H291V98H304Z",6)
     plane+=shape("M312 97H343V105H355V117H345V123H314V117H305V106H312Z",1)+rect(318,102,23,4,7)
     plane+=line("M224 130H275L297 122M354 122L398 135H466M282 146H398",5)
-    rig=rect(282,59,117,12,5)+rect(303,63,73,4,8)+line("M305 71V85H355V71M331 71V84",7)
-    scene+=group(rig+group(plane,cls="airframe"),cls="gantry")
+    rig=rect(282,59,117,12,5)+rect(303,63,73,4,8)
+    cables=line("M321 71V92M341 71V92",7,"hoist-cable")
+    yoke=rect(315,89,32,4,6)
+    scene+=group(rig+cables+group(yoke+group(plane,cls="airframe"),cls="lift"),cls="gantry")
     scene+=group(shape("M225 198H310L367 204H415L456 211H198Z",2),cls="shadow")
     scene+=group(person("inspect"),"translate(496 135) scale(2)")+group(robot(),"translate(440 174) scale(2)")
     scene+=line("M441 204L464 182L489 171",8,"scanner",'stroke-dasharray="4 5"')
     write("hangar",269,"The engineer and inspection robot examine an aircraft under a traversing hangar crane",scene,"""
-.gantry,.shadow{animation:travel 19s ease-in-out infinite alternate}.airframe{transform-origin:330px 84px;animation:sway 6s ease-in-out infinite alternate}
+.gantry,.shadow{animation:travel 16s ease-in-out infinite alternate}.airframe{transform-origin:331px 91px;animation:sway 7s ease-in-out infinite}
+.lift{animation:lift 7s ease-in-out infinite}.hoist-cable{transform-origin:331px 71px;animation:cable 7s ease-in-out infinite}
 .scanner,.guide{animation:scan 2.8s linear infinite}.overhead{opacity:.34;animation:lamp 13s ease-in-out infinite alternate}
 @keyframes lamp{to{opacity:.49}}
-@keyframes travel{0%,15%{transform:translateX(-63px)}85%,100%{transform:translateX(67px)}}
-@keyframes sway{to{transform:rotate(2.2deg)}}@keyframes scan{to{stroke-dashoffset:-27}}
+@keyframes travel{0%,9%{transform:translateX(-92px)}89%,100%{transform:translateX(92px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}30%{transform:rotate(6deg)}73%{transform:rotate(-5deg)}}
+@keyframes lift{0%,100%{transform:translateY(0)}30%{transform:translateY(14px)}73%{transform:translateY(-7px)}}
+@keyframes cable{0%,100%{transform:scaleY(1)}30%{transform:scaleY(1.6667)}73%{transform:scaleY(.6667)}}@keyframes scan{to{stroke-dashoffset:-27}}
 """)
 
 
