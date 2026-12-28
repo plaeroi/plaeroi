@@ -181,16 +181,64 @@ def observatory():
 """)
 
 
+def archive_portrait():
+    coat = shape("M6 22H12V19H21V22H27V26H30V38H27V49H21V46H11V49H5V38H2V27H6Z", 1)
+    coat += shape("M7 23H13V25H15V30H13V43H7V36H4V28H7ZM21 23H26V27H28V36H25V43H19V30H17V25H21Z", 3)
+    coat += shape("M8 24H12V27H15V31H13V36H11V29H8ZM23 24H20V27H17V32H19V35H21V29H23Z", 5)
+    coat += shape("M11 20H21V23H19V26H16V24H11Z M15 24H18V32H16V35H14V31H15Z", 7)
+    coat += shape("M12 22H20V23H12ZM16 25H18V27H16Z", 8)
+    coat += shape("M8 38H12V40H8ZM21 38H25V40H21Z", 6)
+    coat += rect(15,37,2,2,6)+rect(15,41,2,2,5)
+
+    legs = shape("M8 44H14V51H13V55H5V52H8ZM19 44H25V52H28V55H20V51H19Z", 4)
+    legs += shape("M6 53H13V55H5V54H6ZM20 53H27V54H28V55H20Z", 6)
+
+    front = shape("M8 3H12V1H22V3H26V7H28V15H25V19H22V21H11V19H7V15H5V8H8Z", 1)
+    front += shape("M10 7H23V9H26V15H23V18H20V20H12V17H9V14H7V10H10Z", 6)
+    front += shape("M8 5H11V3H22V5H25V7H27V11H23V9H20V11H15V9H12V13H8V16H6V9H8Z", 2)
+    front += shape("M9 6H12V4H20V5H16V7H12V9H9ZM22 6H24V9H22Z", 5)
+    front += shape("M10 13H12V15H14V18H12V17H10ZM18 13H20V15H18Z", 5)
+    front += shape("M13 12H16V13H13ZM21 12H24V13H21ZM16 17H21V18H16Z", 0)
+    front += group(shape("M13 12H16V13H13ZM21 12H24V13H21Z",6),cls="blink")
+
+    side = shape("M9 3H13V1H22V3H27V7H29V12H27V18H23V21H12V19H8V15H6V8H9Z", 1)
+    side += shape("M13 5H24V8H27V11H29V13H27V17H25V19H21V21H13V18H10V14H8V9H11V7H13Z", 6)
+    side += shape("M9 6H12V3H23V5H26V8H27V10H24V8H20V10H17V13H12V16H9V13H7V9H9Z", 2)
+    side += shape("M10 6H13V4H22V6H17V8H13V11H10Z", 5)
+    side += shape("M13 13H16V16H14V18H11V15H13ZM24 16H27V17H24Z", 5)
+    side += rect(23,11,3,1,0)
+
+    down = group(front,"translate(0 2)")
+    wrist = shape("M24 26H27V29H30V33H34V36H29V34H25V31H24Z", 6)+rect(30,33,3,1,8)
+    return (legs+group(coat,cls="archive-breathe")+group(front,cls="portrait-front")
+            +group(group(side,"translate(33 0) scale(-1 1)"),cls="portrait-left")
+            +group(side,cls="portrait-right")+group(down,cls="portrait-down")
+            +group(wrist,cls="portrait-reach"))
+
+
 def archive():
-    scene=rect(8,8,704,210,1)+rect(8,8,704,32,2)+label(22,30,"Personal archive",16)
-    scene+=rect(25,52,123,150,3)+line("M25 201H148M164 56V200",5)
-    scene+=group(person(),"translate(49 59) scale(3)")+group(robot(),"translate(112 152)")
+    scene=rect(8,8,704,210,1)+rect(8,8,704,32,2)+label(22,30,"about.txt / personal archive",16)
+    scene+=rect(25,52,123,150,2)+texture(Random(182),29,56,116,142,95,(2,3))
+    scene+=line("M25 201H148M164 56V200M25 64V52H37M136 52H148V64",5)
+    scene+=rect(35,191,102,3,0)+group(archive_portrait(),"translate(46 55) scale(2.46)")
+    scene+=group(robot(),"translate(125 133)")
     scene+=label(186,80,"Aerospace engineering undergraduate",20,9)+label(186,111,"Physics · mathematics · computational science",15)
     scene+=label(186,146,"Scientific software and numerical simulation",15)+label(186,174,"Open engineering tools and automation",15)
     scene+=group(rect(187,187,10,3,8),cls="cursor")+group(rect(686,57,2,130,5),cls="index")
-    write("archive",226,"Personal archive and portrait of the engineer",scene,"""
+    write("archive",226,"The engineer looks around, blinks and reaches toward a small hovering companion",scene,"""
 .cursor{animation:cursor 1.25s steps(1) infinite}.index{animation:index 10s ease-in-out infinite alternate}
+.archive-breathe{transform-origin:16px 44px;animation:archive-breathe 3.4s steps(2,end) infinite alternate}
+.portrait-front{animation:portrait-front 17s steps(1,end) infinite}
+.portrait-left,.portrait-right,.portrait-down,.portrait-reach{opacity:0}
+.portrait-left{animation:portrait-left 17s steps(1,end) infinite}
+.portrait-right{animation:portrait-right 17s steps(1,end) infinite}
+.portrait-down,.portrait-reach{animation:portrait-down 17s steps(1,end) infinite}
 @keyframes cursor{50%{opacity:0}}@keyframes index{to{opacity:.3}}
+@keyframes archive-breathe{to{transform:scaleY(1.035)}}
+@keyframes portrait-front{0%,29%,68%,89%,100%{opacity:1}15%,48%,79%{opacity:0}}
+@keyframes portrait-left{0%,29%,100%{opacity:0}15%{opacity:1}}
+@keyframes portrait-right{0%,68%,100%{opacity:0}48%{opacity:1}}
+@keyframes portrait-down{0%,89%,100%{opacity:0}79%{opacity:1}}
 """)
 
 
