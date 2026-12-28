@@ -189,6 +189,9 @@ def archive_portrait():
     coat += shape("M12 22H20V23H12ZM16 25H18V27H16Z", 8)
     coat += shape("M8 38H12V40H8ZM21 38H25V40H21Z", 6)
     coat += rect(15,37,2,2,6)+rect(15,41,2,2,5)
+    coat += shape("M8 25H10V28H9V33H8ZM22 26H24V32H23V29H22Z",6)
+    coat += shape("M7 42H10V45H8V47H6V44H7ZM21 42H24V44H26V47H23V45H21Z",4)
+    coat += rect(21,34,3,2,4)+rect(22,34,1,1,8)
 
     legs = shape("M8 44H14V51H13V55H5V52H8ZM19 44H25V52H28V55H20V51H19Z", 4)
     legs += shape("M6 53H13V55H5V54H6ZM20 53H27V54H28V55H20Z", 6)
@@ -197,6 +200,7 @@ def archive_portrait():
     front += shape("M10 7H23V9H26V15H23V18H20V20H12V17H9V14H7V10H10Z", 6)
     front += shape("M8 5H11V3H22V5H25V7H27V11H23V9H20V11H15V9H12V13H8V16H6V9H8Z", 2)
     front += shape("M9 6H12V4H20V5H16V7H12V9H9ZM22 6H24V9H22Z", 5)
+    front += shape("M12 3H17V4H12ZM8 8H9V11H8ZM18 6H20V7H18Z",6)
     front += shape("M10 13H12V15H14V18H12V17H10ZM18 13H20V15H18Z", 5)
     front += shape("M13 12H16V13H13ZM21 12H24V13H21ZM16 17H21V18H16Z", 0)
     front += group(shape("M13 12H16V13H13ZM21 12H24V13H21Z",6),cls="blink")
@@ -221,7 +225,14 @@ def archive():
     scene+=rect(25,52,123,150,2)+texture(Random(182),29,56,116,142,95,(2,3))
     scene+=line("M25 201H148M164 56V200M25 64V52H37M136 52H148V64",5)
     scene+=rect(35,191,102,3,0)+group(archive_portrait(),"translate(46 55) scale(2.46)")
-    scene+=group(robot(),"translate(125 133)")
+    shell = shape("M3 2H14V4H17V12H14V14H3V12H0V4H3Z",5)
+    shell += rect(3,5,11,5,1)+rect(5,3,7,1,7)+rect(14,5,1,6,6)
+    shell += group(rect(6,7,5,1,6),cls="robot-idle-eye")
+    shell += group(rect(4,6,2,2,9)+rect(8,6,2,2,9),cls="robot-alert-eyes")
+    shell += group(shape("M3 7H5V5H7V7H9V5H11V7H13V9H3Z",9),cls="robot-greet")
+    shell += group(shape("M5 15H12V16H5Z M7 17H10V18H7Z",7),cls="robot-thrust")
+    scene+=group(group(shell,cls="archive-robot"),"translate(125 133)")
+    scene+=group(shape("M130 132H132V135H130Z M126 135H128V137H126Z M133 136H135V138H133Z",8),cls="robot-signal")
     scene+=label(186,80,"Aerospace engineering undergraduate",20,9)+label(186,111,"Physics · mathematics · computational science",15)
     scene+=label(186,146,"Scientific software and numerical simulation",15)+label(186,174,"Open engineering tools and automation",15)
     scene+=group(rect(187,187,10,3,8),cls="cursor")+group(rect(686,57,2,130,5),cls="index")
@@ -232,7 +243,31 @@ def archive():
 .portrait-left,.portrait-right,.portrait-down,.portrait-reach{opacity:0}
 .portrait-left{animation:portrait-left 17s steps(1,end) infinite}
 .portrait-right{animation:portrait-right 17s steps(1,end) infinite}
-.portrait-down,.portrait-reach{animation:portrait-down 17s steps(1,end) infinite}
+.portrait-down{animation:portrait-down 17s steps(1,end) infinite}
+.portrait-reach{transform-origin:24px 27px;animation:reach 17s ease-in-out infinite}
+.archive-robot{transform-origin:8px 8px;animation:robot-react 17s ease-in-out infinite}
+.robot-idle-eye{animation:robot-idle 17s steps(1,end) infinite}
+.robot-alert-eyes,.robot-greet,.robot-signal{opacity:0}
+.robot-alert-eyes{animation:robot-alert 17s steps(1,end) infinite}
+.robot-greet{animation:robot-greet 17s steps(1,end) infinite}
+.robot-signal{animation:robot-signal 17s ease-in-out infinite}
+.robot-thrust{animation:robot-thrust 1.6s ease-in-out infinite alternate}
+@keyframes reach{0%,75%,94%,100%{opacity:0;transform:rotate(15deg) translateX(-3px)}80%,85%{opacity:1;transform:rotate(-9deg) translateX(1px)}89%{opacity:.6;transform:rotate(6deg) translateX(-1px)}}
+@keyframes robot-react{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  18%,67%{transform:translate(0,-2px) rotate(0)}
+  48%{transform:translate(0,1px) rotate(0)}
+  55%{transform:translate(-3px,-6px) rotate(-9deg)}
+  59%{transform:translate(-3px,-3px) rotate(-5deg)}
+  76%{transform:translate(0,-1px) rotate(0)}
+  82%,86%{transform:translate(4px,2px) rotate(-7deg)}
+  91%{transform:translate(1px,-5px) rotate(3deg)}
+}
+@keyframes robot-idle{0%,67%,90%,100%{opacity:1}51%,80%{opacity:0}}
+@keyframes robot-alert{0%,67%,82%,100%{opacity:0}51%,80%{opacity:1}}
+@keyframes robot-greet{0%,90%,100%{opacity:0}82%{opacity:1}}
+@keyframes robot-signal{0%,82%,91%,100%{opacity:0}85%{opacity:.75;transform:translateY(-3px)}}
+@keyframes robot-thrust{to{opacity:.35;transform:translateY(1px)}}
 @keyframes cursor{50%{opacity:0}}@keyframes index{to{opacity:.3}}
 @keyframes archive-breathe{to{transform:scaleY(1.035)}}
 @keyframes portrait-front{0%,29%,68%,89%,100%{opacity:1}15%,48%,79%{opacity:0}}
