@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-labelledby="title">
+<title id="title">Animated aerospace hangar with a suspended aircraft and robotic inspection cart</title>
+<style>
+.carriage{animation:travel 14s ease-in-out infinite alternate}
+.ship{animation:suspension 4s ease-in-out infinite alternate}
+.pulse{animation:beacon 2.8s steps(2,end) infinite}
+.runway{animation:runway 4s linear infinite}
+.cart{animation:cart 11s ease-in-out infinite alternate}
+.scan{animation:inspect 3.5s ease-in-out infinite alternate}
+@keyframes travel{0%,14%{transform:translateX(-45px)}86%,100%{transform:translateX(45px)}}
+@keyframes suspension{to{transform:translateY(7px)}}
+@keyframes beacon{50%{opacity:.24}}
+@keyframes runway{to{stroke-dashoffset:-20}}
+@keyframes cart{to{transform:translateX(164px)}}
+@keyframes inspect{to{transform:translateX(34px);opacity:.24}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <radialGradient id="glow"><stop stop-color="#38ff66" stop-opacity=".35"/><stop offset="1" stop-color="#38ff66" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="260" fill="#101311"/>
+<rect x="1" y="1" width="638" height="258" rx="2" fill="none" stroke="#67625b"/>
+<path d="M2 28H638M18 203H622" stroke="#69635d"/>
+<text x="18" y="19" font-size="13" font-family="monospace" fill="#ffc586">hangar / inspection bay</text>
+<path d="M23 200V85L69 44H571L617 85V200M64 200V89L105 58H535L576 89V200M125 200V91L158 69H482L515 91V200" fill="none" stroke="#323c33" stroke-width="5"/>
+<path d="M53 72H587M146 80H494" stroke="#69625a" stroke-width="3"/>
+<ellipse cx="320" cy="170" rx="139" ry="75" fill="url(#glow)"/>
+<path d="M18 239H622M219 255L281 203M421 255L359 203" fill="none" stroke="#36423b"/>
+<path class="runway" d="M31 240H609" stroke="#40ff6c" stroke-width="2" stroke-dasharray="6 14"/>
+<g class="carriage">
+  <path d="M304 72V101M337 72V101" stroke="#979b8e" stroke-width="2"/>
+  <path d="M294 66H346V80H294Z" fill="#9e2b21" stroke="#f27a54"/>
+  <g class="ship" shape-rendering="crispEdges">
+    <path d="M314 104H327V115H343V128H365V138H387V145H404V154H381V161H353V169H338V177H303V169H288V161H260V154H237V145H254V138H276V128H298V115H314Z" fill="#343d35" stroke="#adb3a4" stroke-width="2"/>
+    <path d="M316 122H326V145H333V155H309V145H316Z" fill="#101711" stroke="#40ff6c"/>
+    <path d="M249 148H269V152H249ZM372 148H392V152H372Z" fill="#ff382d"/>
+    <path class="pulse" d="M305 168H335V174H305Z" fill="#40ff6c"/>
+  </g>
+</g>
+<g class="cart" shape-rendering="crispEdges">
+  <path d="M98 214H113V207H127V214H143V229H98Z" fill="#93332a" stroke="#ff8560"/>
+  <path d="M104 228H115V233H104ZM127 228H138V233H127Z" fill="#8f958b"/>
+  <path class="scan" d="M115 205L135 179H158L125 205Z" fill="#40ff6c" opacity=".5"/>
+  <path d="M132 218H139V222H132Z" fill="#40ff6c"/>
+</g>
+<path class="pulse" d="M37 90H44V97H37ZM597 90H604V97H597ZM37 165H44V172H37ZM597 165H604V172H597Z" fill="#ff4636"/>
+</svg>
