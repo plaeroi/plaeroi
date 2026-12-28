@@ -27,8 +27,8 @@
   <radialGradient id="glow"><stop stop-color="#38ff66" stop-opacity=".35"/><stop offset="1" stop-color="#38ff66" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="640" height="260" fill="#101311"/>
-<rect x="1" y="1" width="638" height="258" rx="2" fill="none" stroke="#39ff5c"/>
-<path d="M2 28H638M18 203H622" stroke="#39ff5c"/>
+<rect x="1" y="1" width="638" height="258" rx="2" fill="none" stroke="#5c9e6a"/>
+<path d="M2 28H638M18 203H622" stroke="#507657"/>
 <text x="18" y="19" font-size="13" font-family="monospace" fill="#ffc586">hangar / inspection bay</text>
 <path d="M23 200V85L69 44H571L617 85V200M64 200V89L105 58H535L576 89V200M125 200V91L158 69H482L515 91V200" fill="none" stroke="#323c33" stroke-width="5"/>
 <path d="M53 72H587M146 80H494" stroke="#69625a" stroke-width="3"/>
@@ -55,8 +55,8 @@
   <path d="M132 218H139V222H132Z" fill="#40ff6c"/>
 </g>
 <path class="pulse" d="M37 90H44V97H37ZM597 90H604V97H597ZM37 165H44V172H37ZM597 165H604V172H597Z" fill="#ff4636"/>
-<g fill="none" stroke="#39ff5c" pointer-events="none" aria-hidden="true">
-  <rect x="2" y="2" width="636" height="256" stroke-width="7" opacity=".09"/>
-  <rect x="2" y="2" width="636" height="256" stroke-width="4" opacity=".18"/>
+<g fill="none" stroke="#66dd8c" pointer-events="none" aria-hidden="true">
+  <rect x="2" y="2" width="636" height="256" stroke-width="7" opacity=".035"/>
+  <rect x="2" y="2" width="636" height="256" stroke-width="4" opacity=".075"/>
 </g>
 </svg>

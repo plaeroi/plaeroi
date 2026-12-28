@@ -8,9 +8,9 @@
 @keyframes beam{0%,46%,80%,100%{opacity:0}57%,69%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect x="1" y="1" width="638" height="118" fill="#121713" stroke="#39ff5c" stroke-width="2"/>
+<rect x="1" y="1" width="638" height="118" fill="#121713" stroke="#5c9e6a" stroke-width="2"/>
 <rect x="2" y="2" width="636" height="24" fill="#242e27"/>
-<path d="M2 27H638" stroke="#39ff5c"/>
+<path d="M2 27H638" stroke="#507657"/>
 <text x="14" y="19" font-size="13" fill="#f4d087" font-family="monospace">hangar</text>
 <path d="M17 107H623" stroke="#5a7662"/>
 <g class="patrol"><g transform="translate(0 50) scale(.72)"><g shape-rendering="crispEdges">
@@ -25,8 +25,8 @@
 <path class="leg-b" d="M22 60H31V69H34V74H22Z" fill="#596a5e"/>
 </g></g>
 <g class="companion" shape-rendering="crispEdges"><path d="M43 62H48V56H62V62H68V72H62V76H48V72H43Z" fill="#626d64"/><path d="M50 64H61V68H50Z" fill="#40ff6c"/><path class="signal" d="M43 66H46V71H43ZM65 62H68V66H65Z" fill="#e9b44a"/><path class="beam" d="M52 76H59L70 106H41Z" fill="#40ff6c" opacity="0"/><path d="M52 77H59V81H52Z" fill="#34d159"/></g></g>
-<g fill="none" stroke="#39ff5c" pointer-events="none" aria-hidden="true">
-  <rect x="2" y="2" width="636" height="116" stroke-width="7" opacity=".09"/>
-  <rect x="2" y="2" width="636" height="116" stroke-width="4" opacity=".18"/>
+<g fill="none" stroke="#66dd8c" pointer-events="none" aria-hidden="true">
+  <rect x="2" y="2" width="636" height="116" stroke-width="7" opacity=".035"/>
+  <rect x="2" y="2" width="636" height="116" stroke-width="4" opacity=".075"/>
 </g>
 </svg>
