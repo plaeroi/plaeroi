@@ -151,7 +151,10 @@ def observatory():
     scene+=shape("M90 135H101V120H120V109H139V124H151V133H132V126H121V131H107V138H90Z",4)
     scene+=shape("M420 170H447V154H471V136H494V121H516V106H539V116H553V132H576V150H613V167H648V199H420Z",2)
     scene+=shape("M494 128V121H516V106H539V116H553V132H537V123H524V118H515V125H506V128Z",5)
-    aircraft=shape("M0 5H13L20 0H24L21 5H37V8H21L17 12H13L15 8H0Z",6)+rect(34,5,3,2,9)
+    # A high tail, swept wings and tapered nose establish left-to-right flight.
+    aircraft = shape("M0 0H4L10 7H29L34 9H40L45 12H36L31 13H23L13 18H8L15 13H6L0 10H4Z",7)
+    aircraft += shape("M16 8L10 3H14L24 8Z",5)+rect(31,9,4,1,2)
+    aircraft += rect(42,11,2,1,9)+rect(3,7,4,1,8)
     scene+=group(group(aircraft,"translate(41 94)"),cls="transit")
     scene+=landscape(rng,199)
     for x in range(18,707,14):
@@ -196,28 +199,38 @@ def archive_portrait():
     legs = shape("M8 44H14V51H13V55H5V52H8ZM19 44H25V52H28V55H20V51H19Z", 4)
     legs += shape("M6 53H13V55H5V54H6ZM20 53H27V54H28V55H20Z", 6)
 
-    front = shape("M8 3H12V1H22V3H26V7H28V15H25V19H22V21H11V19H7V15H5V8H8Z", 1)
-    front += shape("M10 7H23V9H26V15H23V18H20V20H12V17H9V14H7V10H10Z", 6)
-    front += shape("M8 5H11V3H22V5H25V7H27V11H23V9H20V11H15V9H12V13H8V16H6V9H8Z", 2)
-    front += shape("M9 6H12V4H20V5H16V7H12V9H9ZM22 6H24V9H22Z", 5)
-    front += shape("M12 3H17V4H12ZM8 8H9V11H8ZM18 6H20V7H18Z",6)
-    front += shape("M10 13H12V15H14V18H12V17H10ZM18 13H20V15H18Z", 5)
-    front += shape("M13 12H16V13H13ZM21 12H24V13H21ZM16 17H21V18H16Z", 0)
-    front += group(shape("M13 12H16V13H13ZM21 12H24V13H21Z",6),cls="blink")
-
-    side = shape("M9 3H13V1H22V3H27V7H29V12H27V18H23V21H12V19H8V15H6V8H9Z", 1)
-    side += shape("M13 5H24V8H27V11H29V13H27V17H25V19H21V21H13V18H10V14H8V9H11V7H13Z", 6)
-    side += shape("M9 6H12V3H23V5H26V8H27V10H24V8H20V10H17V13H12V16H9V13H7V9H9Z", 2)
-    side += shape("M10 6H13V4H22V6H17V8H13V11H10Z", 5)
-    side += shape("M13 13H16V16H14V18H11V15H13ZM24 16H27V17H24Z", 5)
-    side += rect(23,11,3,1,0)
-
-    down = group(front,"translate(0 2)")
-    wrist = shape("M24 26H27V29H30V33H34V36H29V34H25V31H24Z", 6)+rect(30,33,3,1,8)
-    return (legs+group(coat,cls="archive-breathe")+group(front,cls="portrait-front")
-            +group(group(side,"translate(33 0) scale(-1 1)"),cls="portrait-left")
-            +group(side,cls="portrait-right")+group(down,cls="portrait-down")
-            +group(wrist,cls="portrait-reach"))
+    # Shared jaw and hairline keep the three-quarter turn on model.
+    hair = shape("M6 7H8V4H12V2H19V3H24V5H27V9H26V15H23V18H9V15H6Z",1)
+    face = shape("M10 8H24V15H22V18H20V20H14V18H11V15H9V11H10Z",7)
+    face += shape("M10 10H13V15H15V18H20V20H14V18H11V15H9V11H10Z",6)
+    front = hair+face
+    front += shape("M12 11H16V12H12ZM20 11H24V12H20Z",3)
+    front += group(rect(14,13,2,2,0)+rect(21,13,2,2,0),cls="portrait-eyes")
+    front += rect(17,17,4,1,4)+rect(18,15,1,1,5)
+    side = hair+shape("M11 7H24V11H25V14H26V15H24V18H22V20H15V18H12V15H10V10H11Z",7)
+    side += shape("M10 10H15V14H16V17H19V19H22V20H15V18H12V15H10Z",6)
+    side += rect(19,11,5,1,3)+group(rect(21,13,2,2,0),cls="portrait-eyes")
+    side += rect(21,17,3,1,4)
+    # Wind catches the loose end while the collar stays anchored.
+    scarf = shape("M12 21H5V23H0V26H-5V29H1V28H5V26H10V24H12Z", 6)
+    scarf += shape("M10 21H5V23H0V25H4V24H8V23H10Z", 8)
+    coat += shape("M5 29H8V31H5ZM5 32H8V33H5ZM16 33H20V34H16Z",7)
+    coat += shape("M8 36H24V38H8Z",1)+rect(14,36,4,2,6)
+    coat += shape("M7 38H9V44H6V46H4V43H6V40H7ZM22 39H24V44H26V46H23V44H22Z",4)
+    fringe = shape("M5 10H4V8H7V5H10V3H15V1H20V3H25V5H28V8H24V7H21V9H17V11H15V8H13V10H10V13H7V11H5Z",2)
+    fringe += shape("M7 8H9V5H13V4H18V3H22V5H17V6H13V8H10V9H7Z",4)
+    fringe += rect(12,5,3,1,6)+rect(19,6,3,1,5)
+    headset = rect(7,11,4,6,1)+rect(7,12,3,4,5)+rect(8,12,1,2,8)
+    front += fringe+headset
+    side += fringe+headset+line("M9 16V18H15",5)+rect(15,17,2,2,2)
+    down = group(side,"translate(0 1) rotate(5 16 19)")
+    wrist = shape("M24 26H27V29H30V33H34V36H29V34H25V31H24Z",6)+rect(30,33,3,1,8)
+    wrist += shape("M24 26H27V29H29V34H25V31H24Z",3)+rect(28,32,2,2,7)
+    heads = (group(front,cls="portrait-front")
+             +group(group(side,"translate(33 0) scale(-1 1)"),cls="portrait-left")
+             +group(side,cls="portrait-right")+group(down,cls="portrait-down"))
+    return (legs+group(scarf,cls="scarf-tail")+group(coat,cls="archive-breathe")
+            +group(heads,cls="glance")+group(wrist,cls="portrait-reach"))
 
 
 def archive():
@@ -239,6 +252,20 @@ def archive():
     write("archive",226,"The engineer looks around, blinks and reaches toward a small hovering companion",scene,"""
 .cursor{animation:cursor 1.25s steps(1) infinite}.index{animation:index 10s ease-in-out infinite alternate}
 .archive-breathe{transform-origin:16px 44px;animation:archive-breathe 3.4s steps(2,end) infinite alternate}
+.portrait-eyes{animation:eye-close 5.3s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eye-close{0%,92%,96%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.4)}}
+.scarf-tail{transform-origin:12px 21px;animation:breeze 5.6s ease-in-out infinite}
+.glance{transform-origin:16px 19px;animation:glance 17s ease-in-out infinite}
+@keyframes breeze{0%,100%{transform:rotate(-5deg)}34%{transform:rotate(16deg)}52%{transform:rotate(9deg)}69%{transform:rotate(21deg)}}
+@keyframes glance{
+  0%,12%,33%,45%,72%,76%,93%,100%{transform:translate(0,0)}
+  15%,29%{transform:translate(-1px,1px) scaleX(.9)}
+  19%,25%{transform:translate(-2px,0) rotate(-4deg)}
+  48%,68%{transform:translate(1px,1px) scaleX(.9)}
+  52%,64%{transform:translate(2px,0) rotate(4deg)}
+  79%,89%{transform:translate(1px,1px) scaleX(.94)}
+  83%,86%{transform:translate(1px,1px) rotate(2deg)}
+}
 .portrait-front{animation:portrait-front 17s steps(1,end) infinite}
 .portrait-left,.portrait-right,.portrait-down,.portrait-reach{opacity:0}
 .portrait-left{animation:portrait-left 17s steps(1,end) infinite}
