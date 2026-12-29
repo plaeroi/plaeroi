@@ -64,9 +64,9 @@ def write(name, h, title, body, css=""):
     if "moonlit" in body:
         styles.append(WEATHER)
     if 'class="float"' in body:
-        styles.append(
-            ".float{animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-4px)}}"
-        )
+        styles.append(ROBOT)
+    if 'class="relay"' in body:
+        styles.append(RELAY)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="{h}" viewBox="0 0 720 {h}" role="img" aria-labelledby="title">
 <title id="title">{escape(title)}</title>
 <defs><radialGradient id="light"><stop stop-color="#f5f5f5"/><stop offset="1" stop-color="#f5f5f5" stop-opacity="0"/></radialGradient></defs>
@@ -91,16 +91,66 @@ def flecks(rng, x, y, w, h, count, tone, size=1):
     )
 
 
-def robot():
-    chassis = shape("M2 3H5V1H13V3H16V5H18V11H15V14H3V12H0V5H2Z", 5)
-    chassis += (
-        rect(4, 2, 9, 2, 8)
-        + rect(1, 5, 16, 6, 0)
-        + rect(4, 6, 2, 3, 9)
-        + rect(10, 6, 2, 3, 9)
+# A short travelling dash and a round leading point reuse the rail animation
+# from the original interdisciplinary diagram. Normalize every route to 100.
+RELAY = """
+.relay{animation:relay var(--duration,6s) linear var(--delay,0s) infinite}
+@keyframes relay{0%{stroke-dashoffset:10;opacity:0}12%,87%{opacity:1}100%{stroke-dashoffset:-90;opacity:0}}
+"""
+
+
+def route(d, duration=6, delay=0, width=4, track=3):
+    rail = line(d, track, extra='stroke-width="1.5"')
+    timing = f'style="--duration:{duration}s;--delay:{delay}s"'
+    attrs = 'pathLength="100" stroke-linecap="round"'
+    glow = line(
+        d, 6, "relay", f'{attrs} stroke-width="2" stroke-dasharray="0 91 9 0" {timing}'
     )
-    chassis += rect(5, 12, 8, 1, 7) + rect(6, 15, 6, 1, 8)
-    return group(chassis, cls="float")
+    tip = line(
+        d,
+        9,
+        "relay",
+        f'{attrs} stroke-width="{width}" stroke-dasharray=".05 99.95" {timing}',
+    )
+    return rail + glow + tip
+
+
+ROBOT = """
+.float{transform-origin:9px 8px;animation:float 5.4s ease-in-out infinite}
+.optics{transform-origin:8px 7px;animation:focus 7.7s ease-in-out infinite}
+.jet{animation:jet 1.8s ease-in-out infinite alternate}
+@keyframes float{
+  0%,100%{transform:translate(0,0) rotate(-2deg)}
+  32%{transform:translate(-1px,-3px) rotate(3deg)}
+  61%{transform:translate(1px,-1px) rotate(-3deg)}
+  83%{transform:translate(0,-2px) rotate(1deg)}
+}
+@keyframes focus{
+  0%,22%,90%,100%{transform:translateX(0)}
+  27%,61%{transform:translateX(-1px)}
+  64%{transform:translateX(-1px) scaleY(.15)}
+  67%{transform:translateX(-1px)}
+  74%,85%{transform:translateX(2px)}
+}
+@keyframes jet{from{opacity:.4}to{opacity:1;transform:translateY(1px)}}
+"""
+
+
+def robot_shell():
+    return (
+        shape("M2 3H5V1H13V3H16V5H18V11H15V14H3V12H0V5H2Z", 5)
+        + rect(4, 2, 9, 2, 8)
+        + rect(1, 5, 16, 6, 0)
+        + rect(5, 12, 8, 1, 7)
+        + rect(0, 6, 1, 4, 7)
+        + rect(17, 6, 1, 4, 7)
+        + group(rect(6, 15, 6, 1, 8) + rect(8, 17, 2, 1, 5), cls="jet")
+    )
+
+
+def robot():
+    eyes = group(rect(4, 6, 2, 3, 9) + rect(10, 6, 2, 3, 9), cls="optics")
+    return group(robot_shell() + eyes, cls="float")
 
 
 CHARACTER = """
@@ -150,7 +200,7 @@ def portrait_head(profile=False):
     return hair + face + group(eyes, cls="eyes") + fringe + headset
 
 
-def jacket():
+def jacket(*, free_arm=False):
     tail = shape("M13 20H6V22H1V25H-5V29H-2V28H4V26H9V24H13Z", 6)
     tail += shape("M11 21H6V23H2V25H5V24H9V23H11Z", 8)
     coat = shape(
@@ -171,8 +221,9 @@ def jacket():
         + rect(6, 32, 3, 1, 6)
         + rect(6, 34, 3, 1, 5)
     )
-    coat += shape("M4 31H6V36H8V38H5V36H4ZM26 30H28V35H26V38H24V36H26Z", 5)
-    coat += rect(6, 37, 2, 2, 6) + rect(24, 37, 2, 2, 6)
+    coat += shape("M4 31H6V36H8V38H5V36H4Z", 5) + rect(6, 37, 2, 2, 6)
+    if not free_arm:
+        coat += shape("M26 30H28V35H26V38H24V36H26Z", 5) + rect(24, 37, 2, 2, 6)
     coat += rect(20, 40, 4, 3, 4) + rect(21, 40, 2, 1, 7)
     return group(tail, cls="scarf") + group(coat, cls="coat")
 
@@ -338,6 +389,10 @@ def observatory():
         shape("M16 8L10 3H14L24 8Z", 5) + rect(31, 9, 4, 1, 2) + rect(42, 11, 2, 1, 9)
     )
     aircraft += line("M-75 9H3M-46 12H6", 4)
+    # A short flight of linked stars draws the companion's gaze above the peaks.
+    scene += route("M232 49L265 24L307 41L342 22L378 35L416 17", 10, -3, 3, 2)
+    for x, y in ((232, 49), (265, 24), (307, 41), (342, 22), (378, 35), (416, 17)):
+        scene += rect(x - 1, y - 1, 3, 3, 7)
     scene += group(place(aircraft, 10, 82), cls="transit")
     drops, css = rain(Random(1), "window", 0, 0, 720, 220)
     scene += drops
@@ -373,7 +428,9 @@ def observatory():
         cls="water",
     )
     body = boots() + jacket() + group(portrait_head(True), cls="watch")
-    scene += place(body, 365, 184, 2.2) + place(robot(), 449, 224, 1.75)
+    scene += place(body, 365, 184, 2.2) + place(
+        group(robot(), cls="spotter"), 449, 224, 1.75
+    )
     scene += (
         label(24, 282, "AAKASH", 40, 9)
         + label(26, 309, "Aerospace Engineering", 19, 7)
@@ -390,7 +447,21 @@ def observatory():
 .watch{transform-origin:16px 19px;animation:follow 29s ease-in-out -10s infinite}
 .trace{animation:trace 3.5s linear infinite}
 @keyframes transit{0%{transform:translate(-60px,0);opacity:0}9%,84%{opacity:1}93%,100%{transform:translate(805px,-57px);opacity:0}}
-@keyframes follow{0%,40%,94%,100%{transform:rotate(0)}62%,79%{transform:rotate(-12deg)}}
+.spotter{transform-origin:9px 8px;animation:spot 29s ease-in-out -10s infinite}
+@keyframes spot{
+  0%,29%,84%,100%{transform:translate(0,0)}
+  36%{transform:translate(-6px,-1px) rotate(-8deg)}
+  42%{transform:translate(-5px,-5px) rotate(4deg)}
+  52%{transform:translate(0,-22px) rotate(-12deg)}
+  66%{transform:translate(12px,-26px) rotate(9deg)}
+  77%{transform:translate(8px,-5px) rotate(5deg)}
+}
+@keyframes follow{
+  0%,32%,86%,100%{transform:rotate(0)}
+  39%,43%{transform:rotate(9deg)}
+  53%,67%{transform:rotate(-13deg)}
+  76%{transform:rotate(-4deg)}
+}
 @keyframes trace{to{stroke-dashoffset:-36}}
 """,
     )
@@ -404,13 +475,15 @@ def archive():
         + group(side, cls="portrait-right")
         + group(group(side, "rotate(8 16 19)"), cls="portrait-down")
     )
-    wrist = shape("M24 26H27V29H30V33H34V36H29V34H25V31H24Z", 7) + rect(30, 33, 3, 1, 9)
-    wrist += shape("M24 26H27V29H29V34H25V31H24Z", 3) + rect(28, 32, 2, 2, 7)
+    # The elbow stays at the jacket cuff. The palm rises to meet the robot.
+    forearm = shape("M24 30H29V36H28V38H24Z", 4) + rect(24, 35, 5, 2, 6)
+    palm = shape("M24 37H28V40H27V42H24V41H23V39H24Z", 7) + rect(23, 39, 1, 2, 9)
+    forearm += group(palm, cls="palm")
     portrait = (
         boots()
-        + jacket()
+        + jacket(free_arm=True)
         + group(heads, cls="glance")
-        + group(wrist, cls="portrait-reach")
+        + group(forearm, cls="portrait-reach")
     )
     scene = rect(0, 0, 720, 240, 1) + rect(0, 0, 720, 2, 4)
     scene += rect(14, 14, 184, 212, 2) + light(118, 100, 115, 127, 0.27)
@@ -421,21 +494,27 @@ def archive():
         + rect(30, 208, 141, 3, 0)
         + place(portrait, 44, 32, 3.2)
     )
-    shell = shape("M3 2H14V4H17V12H14V14H3V12H0V4H3Z", 5)
-    shell += rect(3, 5, 11, 5, 1) + rect(5, 3, 7, 1, 7) + rect(14, 5, 1, 6, 6)
-    shell += group(rect(6, 7, 5, 1, 6), cls="robot-idle-eye")
-    shell += group(rect(4, 6, 2, 2, 9) + rect(8, 6, 2, 2, 9), cls="robot-alert-eyes")
-    shell += group(shape("M3 7H5V5H7V7H9V5H11V7H13V9H3Z", 9), cls="robot-greet")
-    shell += group(shape("M5 15H12V16H5Z M7 17H10V18H7Z", 7), cls="robot-thrust")
-    scene += place(group(shell, cls="archive-robot"), 150, 126, 1.65)
+    shell = robot_shell()
+    shell += group(rect(5, 7, 8, 1, 7), cls="robot-idle-eye")
+    shell += group(rect(4, 6, 2, 3, 9) + rect(10, 6, 2, 3, 9), cls="robot-alert-eyes")
+    shell += group(
+        shape("M3 8H4V6H7V8H8V9H6V8H5V9H3ZM10 8H11V6H14V8H15V9H13V8H12V9H10Z", 9),
+        cls="robot-greet",
+    )
+    scene += place(group(shell, cls="archive-robot"), 158, 123, 1.65)
     scene += group(
-        shape("M164 117H166V122H164Z M156 120H159V123H156Z M172 120H175V123H172Z", 8),
+        light(161, 121, 30, 30, 0.46)
+        + line(
+            "M155 111L151 106M162 108V101M169 111L174 106", 9, extra='stroke-width="2"'
+        ),
         cls="robot-signal",
     )
     scene += label(225, 46, "about.txt", 20, 7) + group(
         rect(340, 44, 12, 3, 8), cls="cursor"
     )
-    scene += line("M226 63H689", 3) + label(225, 103, "Aerospace engineering", 29, 9)
+    scene += route("M226 63H385L393 55H457L465 63H689", 8, -1, 4) + label(
+        225, 103, "Aerospace engineering", 29, 9
+    )
     scene += label(225, 132, "Undergraduate", 22, 7)
     scene += label(225, 174, "Physics, mathematics & simulation", 20)
     scene += label(225, 203, "Open scientific software", 20)
@@ -446,13 +525,9 @@ def archive():
         "The engineer looks around, blinks and reaches toward a small hovering companion",
         scene,
         """
-.cursor{animation:cursor 1.25s steps(1) infinite}.index{animation:index 10s ease-in-out infinite alternate}
-.archive-breathe{transform-origin:16px 44px;animation:archive-breathe 3.4s steps(2,end) infinite alternate}
-.portrait-eyes{animation:eye-close 5.3s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
-@keyframes eye-close{0%,92%,96%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.4)}}
-.scarf-tail{transform-origin:12px 21px;animation:breeze 5.6s ease-in-out infinite}
+.cursor{animation:cursor 1.25s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
 .glance{transform-origin:16px 19px;animation:glance 17s ease-in-out infinite}
-@keyframes breeze{0%,100%{transform:rotate(-5deg)}34%{transform:rotate(16deg)}52%{transform:rotate(9deg)}69%{transform:rotate(21deg)}}
 @keyframes glance{
   0%,12%,33%,45%,72%,76%,93%,100%{transform:translate(0,0)}
   15%,29%{transform:translate(-1px,1px) scaleX(.9)}
@@ -467,36 +542,47 @@ def archive():
 .portrait-left{animation:portrait-left 17s steps(1,end) infinite}
 .portrait-right{animation:portrait-right 17s steps(1,end) infinite}
 .portrait-down{animation:portrait-down 17s steps(1,end) infinite}
-.portrait-reach{transform-origin:24px 27px;animation:reach 17s ease-in-out infinite}
-.archive-robot{transform-origin:8px 8px;animation:robot-react 17s ease-in-out infinite}
+.portrait-reach{transform-origin:26px 31px;animation:reach 17s ease-in-out infinite;opacity:1}
+.palm{transform-origin:26px 37px;animation:palm 17s ease-in-out infinite}
+.archive-robot{transform-origin:9px 8px;animation:robot-react 17s ease-in-out infinite}
 .robot-idle-eye{animation:robot-idle 17s steps(1,end) infinite}
 .robot-alert-eyes,.robot-greet,.robot-signal{opacity:0}
 .robot-alert-eyes{animation:robot-alert 17s steps(1,end) infinite}
 .robot-greet{animation:robot-greet 17s steps(1,end) infinite}
 .robot-signal{animation:robot-signal 17s ease-in-out infinite}
-.robot-thrust{animation:robot-thrust 1.6s ease-in-out infinite alternate}
-@keyframes reach{0%,75%,94%,100%{opacity:0;transform:rotate(15deg) translateX(-3px)}80%,85%{opacity:1;transform:rotate(-9deg) translateX(1px)}89%{opacity:.6;transform:rotate(6deg) translateX(-1px)}}
-@keyframes robot-react{
-  0%,100%{transform:translate(0,0) rotate(0)}
-  18%,67%{transform:translate(0,-2px) rotate(0)}
-  48%{transform:translate(0,1px) rotate(0)}
-  55%{transform:translate(-3px,-6px) rotate(-9deg)}
-  59%{transform:translate(-3px,-3px) rotate(-5deg)}
-  76%{transform:translate(0,-1px) rotate(0)}
-  82%,86%{transform:translate(1px,2px) rotate(-7deg)}
-  91%{transform:translate(1px,-5px) rotate(3deg)}
+/* Start just before the first look. The entire exchange shares one clock. */
+.glance,.portrait-front,.portrait-left,.portrait-right,.portrait-down,.portrait-reach,
+.palm,.archive-robot,.robot-idle-eye,.robot-alert-eyes,.robot-greet,.robot-signal{animation-delay:-7s}
+@keyframes reach{
+  0%,70%,95%,100%{transform:rotate(6deg)}
+  74%{transform:rotate(-14deg)}
+  80%,85%{transform:rotate(-84deg)}
+  87%{transform:rotate(-76deg)}
+  90%{transform:rotate(-87deg)}
 }
-@keyframes robot-idle{0%,67%,90%,100%{opacity:1}51%,80%{opacity:0}}
-@keyframes robot-alert{0%,67%,82%,100%{opacity:0}51%,80%{opacity:1}}
+@keyframes palm{0%,77%,93%,100%{transform:rotate(0)}81%,88%{transform:rotate(-17deg)}}
+@keyframes robot-react{
+  0%,100%{transform:translate(0,0)}
+  15%{transform:translate(-3px,-3px) rotate(-4deg)}
+  26%{transform:translate(0,-7px) rotate(-9deg)}
+  41%{transform:translate(1px,1px) rotate(3deg)}
+  51%{transform:translate(-3px,-5px) rotate(-8deg)}
+  56%{transform:translate(-7px,-12px) rotate(-13deg)}
+  61%{transform:translate(-6px,-9px) rotate(-5deg)}
+  70%{transform:translate(0,-4px) rotate(3deg)}
+  78%{transform:translate(0,-12px) rotate(-7deg)}
+  82%,85%{transform:translate(-7px,-8px)}
+  88%{transform:translate(-3px,-16px) rotate(8deg)}
+  92%{transform:translate(1px,-11px) rotate(-3deg)}
+}
+@keyframes robot-idle{0%,30%,94%,100%{opacity:1}17%,50%{opacity:0}}
+@keyframes robot-alert{0%,30%,59%,82%,100%{opacity:0}17%,50%,61%,90%{opacity:1}}
 @keyframes robot-greet{0%,90%,100%{opacity:0}82%{opacity:1}}
-@keyframes robot-signal{0%,82%,91%,100%{opacity:0}85%{opacity:.75;transform:translateY(-3px)}}
-@keyframes robot-thrust{to{opacity:.35;transform:translateY(1px)}}
-@keyframes cursor{50%{opacity:0}}@keyframes index{to{opacity:.3}}
-@keyframes archive-breathe{to{transform:scaleY(1.035)}}
-@keyframes portrait-front{0%,29%,68%,89%,100%{opacity:1}15%,48%,79%{opacity:0}}
+@keyframes robot-signal{0%,81%,88%,100%{opacity:0}83%{opacity:.9}87%{opacity:.15;transform:translateY(-6px)}}
+@keyframes portrait-front{0%,29%,68%,90%,100%{opacity:1}15%,48%,79%{opacity:0}}
 @keyframes portrait-left{0%,29%,100%{opacity:0}15%{opacity:1}}
 @keyframes portrait-right{0%,68%,100%{opacity:0}48%{opacity:1}}
-@keyframes portrait-down{0%,89%,100%{opacity:0}79%{opacity:1}}
+@keyframes portrait-down{0%,90%,100%{opacity:0}79%{opacity:1}}
 """,
     )
 
@@ -546,7 +632,9 @@ def study():
     scene += shape("M351 180L380 173L389 177L423 172V183H351Z", 6)
     scene += line("M350 179L376 171L389 176L424 170", 8)
     scene += shape("M389 176L423 169V173L389 181Z", 9, "page")
-    scene += place(seated(), 289, 115, 2) + place(robot(), 549, 144, 1.65)
+    scene += place(seated(), 289, 115, 2) + place(
+        group(robot(), cls="reader"), 549, 144, 1.65
+    )
     write(
         "study",
         244,
@@ -558,6 +646,14 @@ def study():
 .lamp{opacity:.24;animation:lamp 9s ease-in-out infinite alternate}.dust{opacity:.46;animation:dust 7s ease-in-out infinite alternate}
 .nod{transform-origin:16px 19px;animation:read 8s ease-in-out infinite}
 .hand{transform-origin:22px 28px;animation:hand 8s ease-in-out infinite}
+.reader{transform-origin:9px 8px;animation:read-along 16s ease-in-out -6s infinite}
+@keyframes read-along{
+  0%,21%,100%{transform:translate(0,0)}
+  32%{transform:translate(-35px,-9px) rotate(-6deg)}
+  46%,72%{transform:translate(-74px,-8px) rotate(-10deg)}
+  78%{transform:translate(-79px,-13px) rotate(-4deg)}
+  85%{transform:translate(-70px,-17px) rotate(4deg)}
+}
 @keyframes read{0%,42%,80%,100%{transform:rotate(8deg)}55%{transform:rotate(-4deg)}}
 @keyframes stream{to{stroke-dashoffset:-48}}@keyframes lamp{to{opacity:.34}}
 @keyframes dust{to{transform:translate(7px,-11px);opacity:.15}}
@@ -607,7 +703,9 @@ def workbench():
         rect(327, 170, 107, 4, 7) + rect(483, 150, 18, 24, 3) + rect(485, 151, 14, 2, 6)
     )
     scene += line("M501 155h8v11h-8", 6)
-    scene += place(seated(), 276, 112, 1.85) + place(robot(), 556, 142, 1.5)
+    scene += place(seated(), 276, 112, 1.85) + place(
+        group(robot(), cls="analyst"), 556, 142, 1.5
+    )
     for x in (33, 616):
         scene += rect(x, 190, 69, 55, 2) + line(f"M{x} 205h69m-69 17h69", 0)
         scene += rect(x + 23, 196, 22, 2, 5) + rect(x + 23, 213, 22, 2, 5)
@@ -618,10 +716,24 @@ def workbench():
         scene,
         """
 .flow{animation:trace 4s linear infinite}.mesh{animation:mesh 5s ease-in-out infinite alternate}
-.signal{animation:signal 5s linear infinite}.hand{animation:typing .74s steps(3) infinite alternate}
+.signal{animation:signal 5s linear infinite}
+.hand{transform-origin:24px 29px;animation:typing 3s ease-in-out infinite}
+.analyst{transform-origin:9px 8px;animation:review 9s ease-in-out infinite}
+@keyframes review{
+  0%,100%{transform:translate(0,0)}
+  28%{transform:translate(-45px,-7px) rotate(-6deg)}
+  43%{transform:translate(-69px,-2px) rotate(-10deg)}
+  60%{transform:translate(-68px,-6px) rotate(-3deg)}
+  80%{transform:translate(-17px,-8px) rotate(6deg)}
+}
 .nod{animation:look 9s ease-in-out infinite;transform-origin:16px 18px}
 @keyframes trace{to{stroke-dashoffset:-60}}@keyframes mesh{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-@keyframes signal{to{transform:translateX(-96px)}}@keyframes typing{to{transform:translate(-2px,-2px)}}
+@keyframes signal{to{transform:translateX(-96px)}}@keyframes typing{
+  0%,24%,46%,62%,100%{transform:rotate(0)}
+  12%,35%{transform:rotate(-8deg)}
+  54%{transform:rotate(-5deg)}
+  78%,87%{transform:rotate(-2deg)}
+}
 @keyframes look{0%,100%{transform:rotate(-7deg)}37%,49%{transform:rotate(6deg)}}
 """,
     )
@@ -685,8 +797,8 @@ def hangar():
         148,
         1.8,
     )
-    scene += place(robot(), 481, 174, 1.9)
-    scene += shape("M488 187L433 176L430 195Z", 7, "scan")
+    probe = shape("M4 8L-38 -16L-41 0Z", 7, "scan") + robot()
+    scene += place(group(probe, cls="probe"), 481, 174, 1.9)
     write(
         "hangar",
         278,
@@ -699,13 +811,21 @@ def hangar():
 .guide{animation:guide 5s linear infinite}.beam{opacity:.14;animation:lamp 8s ease-in-out infinite alternate}
 .inspect{transform-origin:16px 18px;animation:inspect 8s ease-in-out infinite}
 @keyframes inspect{0%,100%{transform:rotate(-8deg)}35%{transform:rotate(6deg)}75%{transform:rotate(-14deg)}}
-.scan{opacity:.35;transform-origin:488px 187px;animation:scan 3s ease-in-out infinite alternate}
+.probe{transform-origin:9px 8px;animation:probe 8s ease-in-out infinite}
+.probe .float{animation:none}
+.scan{opacity:.28;transform-origin:4px 8px;animation:scan 8s ease-in-out infinite}
+@keyframes probe{
+  0%,100%{transform:translate(0,0)}
+  27%{transform:translate(17px,8px) rotate(6deg)}
+  39%{transform:translate(20px,5px) rotate(-8deg)}
+  72%{transform:translate(-14px,-2px) rotate(6deg)}
+}
 @keyframes lamp{to{opacity:.22}}@keyframes guide{to{stroke-dashoffset:-64}}
 @keyframes travel{0%,9%{transform:translateX(-92px)}89%,100%{transform:translateX(92px)}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}30%{transform:rotate(5deg)}73%{transform:rotate(-4deg)}}
 @keyframes lift{0%,100%{transform:translateY(0)}30%{transform:translateY(13px)}73%{transform:translateY(-8px)}}
 @keyframes cable{0%,100%{transform:scaleY(1)}30%{transform:scaleY(1.5)}73%{transform:scaleY(.6923)}}
-@keyframes scan{to{transform:rotate(22deg);opacity:.12}}
+@keyframes scan{0%,100%{transform:rotate(0);opacity:.28}22%,44%{opacity:0}70%{transform:rotate(26deg);opacity:.38}}
 """,
     )
 
@@ -743,15 +863,8 @@ def software():
         extra='stroke-width="4"',
     )
     scene += group(rect(165, 87, 17, 4, 9), cls="cursor")
-    scene += line(
-        "M532 61H563L578 32H643M563 61L578 90H643", 4, extra='stroke-width="2"'
-    )
-    scene += line(
-        "M532 61H563L578 32H643M532 61H563L578 90H643",
-        8,
-        "pipe",
-        'stroke-width="3" stroke-dasharray="12 120"',
-    )
+    for end_y, delay in ((32, 0), (90, -2.5)):
+        scene += route(f"M532 61H563L578 {end_y}H643", 5, delay, 5, 4)
     for x, y in ((530, 61), (645, 32), (645, 90)):
         scene += rect(x - 8, y - 8, 16, 16, 6) + rect(x - 5, y - 5, 10, 10, 1)
     for x, title in ((115, "Code"), (360, "Geometry"), (594, "Interfaces")):
@@ -763,9 +876,9 @@ def software():
         scene,
         """
 .cube{opacity:0;animation:cube 6s steps(1) infinite}.cube:first-child{opacity:1}
-.cursor{animation:cursor 1.5s steps(1) infinite}.pipe{animation:pipe 4s linear infinite}
+.cursor{animation:cursor 1.5s steps(1) infinite}
 @keyframes cube{0%{opacity:1}8.333333%{opacity:0}}
-@keyframes cursor{60%{opacity:.2}}@keyframes pipe{to{stroke-dashoffset:-132}}
+@keyframes cursor{60%{opacity:.2}}
 """,
     )
 
@@ -795,11 +908,23 @@ def method():
     loop = "M96 45H624Q650 45 650 70Q650 96 624 96H96Q70 96 70 70Q70 45 96 45Z"
     scene += line(loop, 4, extra='stroke-width="2"')
     scene += line(
-        loop, 8, "cycle", 'pathLength="100" stroke-dasharray="6 94" stroke-width="3"'
+        loop,
+        7,
+        "cycle",
+        'pathLength="100" stroke-dasharray="0 96 4 0" stroke-width="2"',
     )
     for i, (x, y) in enumerate(coords):
         scene += label(x, y - 15 if i < 4 else y + 29, steps[i], 20, 8, "middle")
-        scene += rect(x - 7, y - 7, 14, 14, 2) + rect(x - 4, y - 4, 8, 8, 7)
+        # A slow pulse follows the path past each stop, including the two bends.
+        phase = (i % 4) * 176 / 1220 + (0.5 if i >= 4 else 0)
+        scene += f'<circle cx="{x}" cy="{y}" r="6" fill="#151515" stroke="#909090" stroke-width="2"/>'
+        scene += f'<circle class="stop" cx="{x}" cy="{y}" r="4" fill="#f5f5f5" style="animation-delay:-{(1 - phase) * 14:.3f}s"/>'
+    scene += line(
+        loop,
+        9,
+        "cycle",
+        'pathLength="100" stroke-dasharray=".05 99.95" stroke-width="7" stroke-linecap="round"',
+    )
     scene += shape("M351 40L361 45L351 50ZM369 91L359 96L369 101Z", 7)
     write(
         "method",
@@ -807,7 +932,9 @@ def method():
         "A question becomes a model, a check and a better question",
         scene,
         """
-.cycle{animation:cycle 12s linear infinite}
+.cycle{animation:cycle 14s linear infinite}
+.stop{opacity:.3;animation:visit 14s linear infinite}
+@keyframes visit{0%,100%{opacity:1}8%,97%{opacity:.24}}
 @keyframes cycle{to{stroke-dashoffset:-100}}
 """,
     )
@@ -852,7 +979,7 @@ def horizon():
             f'<g class="stride" style="animation-delay:-{(12 - i) % 12 * 80}ms">{limbs}</g>'
         )
     walk = group(jacket() + portrait_head(True), cls="bob") + group("".join(frames))
-    still = boots() + jacket() + portrait_head(True)
+    still = boots() + jacket() + group(portrait_head(True), cls="look-back")
     body = group(walk, cls="moving") + group(still, cls="paused")
     crew = rect(4, 85, 46, 3, 0) + place(body, 0, 0, 1.55)
     companion = place(group(robot(), cls="escort"), 52, 31, 1.55)
@@ -865,8 +992,22 @@ def horizon():
         """
 .stride{opacity:0;animation:step .96s steps(1) infinite}.stride:first-child{opacity:1}
 .bob{animation:bob .48s ease-in-out infinite}.patrol{transform:translateX(320px);animation:travel 33.6s linear -6s infinite}
-.escort{animation:escort 33.6s ease-in-out -6s infinite}
-@keyframes escort{0%,50%,100%{transform:translate(-26px,-25px)}3%,47%{transform:translateX(0)}53%,97%{transform:translateX(-53px)}}
+.escort{transform-origin:9px 8px;animation:escort 33.6s ease-in-out -6s infinite}
+.look-back{transform-origin:16px 19px;animation:look-back 16.8s ease-in-out -6s infinite}
+@keyframes look-back{0%,100%{transform:rotate(-22deg)}5%,95%{transform:rotate(0)}}
+@keyframes escort{
+  0%,50%,100%{transform:translate(-26px,-42px)}
+  2%,47%{transform:translate(1px,-6px) rotate(-9deg)}
+  5%,24%,45%{transform:translate(3px,0)}
+  13%,33%{transform:translate(13px,-6px) rotate(7deg)}
+  19%,39%{transform:translate(4px,1px) rotate(-5deg)}
+  49%{transform:translate(-3px,-32px) rotate(-16deg)}
+  51%{transform:translate(-50px,-32px) rotate(14deg)}
+  53%,97%{transform:translate(-55px,-6px) rotate(9deg)}
+  56%,73%,92%{transform:translate(-56px,0)}
+  64%,83%{transform:translate(-65px,-5px) rotate(-8deg)}
+  99%{transform:translate(-50px,-32px) rotate(15deg)}
+}
 .facing{transform-origin:25px 0;animation:face 33.6s steps(1) -6s infinite}
 .moving{opacity:0;animation:move 33.6s steps(1) -6s infinite}.paused{animation:pause 33.6s steps(1) -6s infinite}
 @keyframes step{0%{opacity:1}8.333333%{opacity:0}}
@@ -902,6 +1043,8 @@ def activity():
         if cells:
             scene += shape(cells, tone)
     scanner = place(robot(), 40, 43) + shape("M44 61H52L59 144H37Z", 7, "shine")
+    scene += line("M47 152H671", 3)
+    scanner += rect(46, 150, 4, 4, 8)
     scene += group(scanner, cls="survey")
     write(
         "activity",
@@ -909,7 +1052,7 @@ def activity():
         "Public contribution calendar from " + start + " through " + end,
         scene,
         """
-.survey{animation:survey 20s linear infinite alternate}.shine{opacity:.18}
+.survey{animation:survey 20s ease-in-out infinite alternate}.shine{opacity:.18}
 @keyframes survey{to{transform:translateX(623px)}}
 """,
     )

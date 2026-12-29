@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/silent-observatory.svg" width="100%" alt="AAKASH · Aerospace Engineering × Computational Science. An engineer and a small robot watch a rainy mountain city from a nighttime observatory." /></p>
+<p align="center"><img src="assets/silent-observatory.svg" width="100%" alt="AAKASH · Aerospace Engineering × Computational Science. An engineer and a small robot watch a plane cross the night sky beneath a constellation traced in light." /></p>
 
-<p align="center"><img src="assets/silent-archive.svg" width="100%" alt="Personal archive showing an aerospace engineering undergraduate’s interests in physics, mathematics, computational science, and open engineering tools." /></p>
+<p align="center"><img src="assets/silent-archive.svg" width="100%" alt="about.txt · Aerospace engineering undergraduate interested in physics, mathematics, simulation, and open scientific software. The engineer offers a hand and the little robot lands with a smile." /></p>
 
 I’m an **aerospace engineering undergraduate**. When I see a pattern in a flow field, my first question is whether it comes from the physics or from the way I computed it. I like building small experiments that help me tell the difference.
 
@@ -49,4 +49,4 @@ How should a digital twin respond when a sensor disagrees with its prediction? T
 
 <p align="center"><a href="https://github.com/plaeroi">GitHub</a> · <a href="https://github.com/plaeroi#contribution-graph">Live contributions</a></p>
 
-<p align="center"><img src="assets/silent-horizon.svg" width="100%" alt="The engineer and robotic companion walk together along a quiet mountain overlook." /></p>
+<p align="center"><img src="assets/silent-horizon.svg" width="100%" alt="The little robot swoops overhead as the engineer walks along a moonlit mountain overlook." /></p>
