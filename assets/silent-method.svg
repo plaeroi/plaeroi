@@ -1,28 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="87" viewBox="0 0 720 87" role="img" aria-labelledby="title">
-<title id="title">Eight engineering steps connected by a path that returns to the first question</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="145" viewBox="0 0 720 145" role="img" aria-labelledby="title">
+<title id="title">A question becomes a model, a check and a better question</title>
+<defs><radialGradient id="light"><stop stop-color="#f5f5f5"/><stop offset="1" stop-color="#f5f5f5" stop-opacity="0"/></radialGradient></defs>
 <style>
-
-.blink{opacity:0;animation:blink 8s steps(1) infinite}
-.breathe{transform-origin:12px 29px;animation:breathe 4s steps(2,end) infinite alternate}
-.turn{animation:turn 15s steps(1) infinite}
-.bot{animation:hover 3s ease-in-out infinite alternate}
-.arm-b,.gait-frame{opacity:0}
-.gait-frame:first-of-type{opacity:1}
-.arm-a{animation:arm-a 1.3s steps(1) infinite}.arm-b{animation:arm-b 1.3s steps(1) infinite}
-.gait-frame{animation:gait .92s steps(1) var(--phase) infinite}
-@keyframes blink{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
-@keyframes breathe{to{transform:scaleY(.955)}}
-@keyframes turn{0%,72%,92%,100%{transform:translateX(0)}73%,91%{transform:translateX(-2px)}}
-@keyframes hover{to{transform:translateY(-4px)}}
-@keyframes gait{0%{opacity:1}12.5%,100%{opacity:0}}
-@keyframes arm-a{0%{opacity:1}50%,100%{opacity:0}}
-@keyframes arm-b{0%{opacity:0}50%,100%{opacity:1}}
-
-
 .cycle{animation:cycle 12s linear infinite}
-@keyframes cycle{0%{transform:translate(0,0)}70%{transform:translate(623px,0)}74%{transform:translate(623px,33px)}96%{transform:translate(0,33px)}100%{transform:translate(0,0)}}
+@keyframes cycle{to{stroke-dashoffset:-100}}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;offset-path:none!important}}
-</style>
-<g shape-rendering="crispEdges"><rect x="0" y="0" width="720" height="87" fill="#090909"/><path d="M48 42H671V75H48V42" fill="none" stroke="#505050" class="" /><path d="M48 75H671" fill="none" stroke="#383838" class="" /><rect x="44" y="38" width="8" height="8" fill="#c9c9c9"/><text x="20.8" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Question</text><rect x="133" y="38" width="8" height="8" fill="#c9c9c9"/><text x="103.0" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Understand</text><rect x="222" y="38" width="8" height="8" fill="#c9c9c9"/><text x="195.4" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Formulate</text><rect x="311" y="38" width="8" height="8" fill="#c9c9c9"/><text x="298.0" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Model</text><rect x="400" y="38" width="8" height="8" fill="#c9c9c9"/><text x="380.2" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Compute</text><rect x="489" y="38" width="8" height="8" fill="#c9c9c9"/><text x="469.2" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Analyze</text><rect x="578" y="38" width="8" height="8" fill="#c9c9c9"/><text x="561.6" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Verify</text><rect x="667" y="38" width="8" height="8" fill="#c9c9c9"/><text x="650.6" y="27" fill="#e5e5e5" font-size="11" font-family="monospace">Refine</text><g transform="" class="cycle"><rect x="45" y="39" width="6" height="6" fill="#f5f5f5"/></g></g>
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g shape-rendering="crispEdges"><rect x="0" y="0" width="720" height="145" fill="#090909"/><path d="M96 45H624Q650 45 650 70Q650 96 624 96H96Q70 96 70 70Q70 45 96 45Z" fill="none" stroke="#505050" stroke-width="2"/><path d="M96 45H624Q650 45 650 70Q650 96 624 96H96Q70 96 70 70Q70 45 96 45Z" fill="none" stroke="#e5e5e5" class="cycle" pathLength="100" stroke-dasharray="6 94" stroke-width="3"/><text x="96" y="30" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Question</text><rect x="89" y="38" width="14" height="14" fill="#292929"/><rect x="92" y="41" width="8" height="8" fill="#c9c9c9"/><text x="272" y="30" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Understand</text><rect x="265" y="38" width="14" height="14" fill="#292929"/><rect x="268" y="41" width="8" height="8" fill="#c9c9c9"/><text x="448" y="30" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Formulate</text><rect x="441" y="38" width="14" height="14" fill="#292929"/><rect x="444" y="41" width="8" height="8" fill="#c9c9c9"/><text x="624" y="30" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Model</text><rect x="617" y="38" width="14" height="14" fill="#292929"/><rect x="620" y="41" width="8" height="8" fill="#c9c9c9"/><text x="624" y="125" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Compute</text><rect x="617" y="89" width="14" height="14" fill="#292929"/><rect x="620" y="92" width="8" height="8" fill="#c9c9c9"/><text x="448" y="125" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Analyze</text><rect x="441" y="89" width="14" height="14" fill="#292929"/><rect x="444" y="92" width="8" height="8" fill="#c9c9c9"/><text x="272" y="125" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Verify</text><rect x="265" y="89" width="14" height="14" fill="#292929"/><rect x="268" y="92" width="8" height="8" fill="#c9c9c9"/><text x="96" y="125" fill="#e5e5e5" font-size="20" text-anchor="middle" font-family="Consolas, monospace">Refine</text><rect x="89" y="89" width="14" height="14" fill="#292929"/><rect x="92" y="92" width="8" height="8" fill="#c9c9c9"/><path d="M351 40L361 45L351 50ZM369 91L359 96L369 101Z" fill="#c9c9c9"/></g>
 </svg>
